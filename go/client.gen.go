@@ -38,6 +38,12 @@ const (
 	AgentRunModeWrite   AgentRunMode = "write"
 )
 
+// Defines values for AgentRunRunnerType.
+const (
+	AgentRunRunnerTypeDevbox     AgentRunRunnerType = "devbox"
+	AgentRunRunnerTypeKubernetes AgentRunRunnerType = "kubernetes"
+)
+
 // Defines values for AgentRunStatus.
 const (
 	AgentRunStatusBabysitting     AgentRunStatus = "babysitting"
@@ -54,6 +60,12 @@ const (
 	AgentRunInputModeAnalyze AgentRunInputMode = "analyze"
 	AgentRunInputModeReview  AgentRunInputMode = "review"
 	AgentRunInputModeWrite   AgentRunInputMode = "write"
+)
+
+// Defines values for AgentRuntimeRunnerType.
+const (
+	AgentRuntimeRunnerTypeDevbox     AgentRuntimeRunnerType = "devbox"
+	AgentRuntimeRunnerTypeKubernetes AgentRuntimeRunnerType = "kubernetes"
 )
 
 // Defines values for AgentRuntimeType.
@@ -448,6 +460,12 @@ type AgentRun struct {
 	// Branch The git branch the agent is operating on (uses default branch if not set)
 	Branch *string `json:"branch,omitempty"`
 
+	// DevboxInstanceId Instance allocated to a devbox-backed run
+	DevboxInstanceId *string `json:"devbox_instance_id,omitempty"`
+
+	// DevboxInstanceSessionId Console thread created for a devbox-backed run
+	DevboxInstanceSessionId *string `json:"devbox_instance_session_id,omitempty"`
+
 	// Error Error message if the agent run failed
 	Error *string `json:"error,omitempty"`
 
@@ -479,6 +497,9 @@ type AgentRun struct {
 	// Repository The git repository URL the agent is working on
 	Repository *string `json:"repository,omitempty"`
 
+	// RunnerType Execution backend selected for this run
+	RunnerType *AgentRunRunnerType `json:"runner_type,omitempty"`
+
 	// RuntimeId ID of the runtime executing this agent run
 	RuntimeId *string `json:"runtime_id,omitempty"`
 
@@ -498,6 +519,9 @@ type AgentRunLanguage string
 
 // AgentRunMode Mode of the agent run (analyze for read-only analysis, write for code modifications)
 type AgentRunMode string
+
+// AgentRunRunnerType Execution backend selected for this run
+type AgentRunRunnerType string
 
 // AgentRunStatus Current status of the agent run (pending, running, successful, failed, cancelled)
 type AgentRunStatus string
@@ -556,10 +580,16 @@ type AgentRuntime struct {
 	// Name Human-readable name of this runtime
 	Name *string `json:"name,omitempty"`
 
+	// RunnerType Execution backend for new runs
+	RunnerType *AgentRuntimeRunnerType `json:"runner_type,omitempty"`
+
 	// Type Type of agent runtime (claude, opencode, gemini, custom)
 	Type      *AgentRuntimeType `json:"type,omitempty"`
 	UpdatedAt *time.Time        `json:"updated_at,omitempty"`
 }
+
+// AgentRuntimeRunnerType Execution backend for new runs
+type AgentRuntimeRunnerType string
 
 // AgentRuntimeType Type of agent runtime (claude, opencode, gemini, custom)
 type AgentRuntimeType string
@@ -731,6 +761,9 @@ type Cluster struct {
 
 	// Handle A short, unique human readable name used to identify this cluster
 	Handle *string `json:"handle,omitempty"`
+
+	// HealthScore The health score of this cluster from 0 to 100
+	HealthScore *int `json:"health_score,omitempty"`
 
 	// Id Unique identifier for the cluster
 	Id         *string    `json:"id,omitempty"`
@@ -1855,6 +1888,9 @@ type SentinelRunJob struct {
 	// CompletedAt Timestamp when the job completed
 	CompletedAt *time.Time `json:"completed_at,omitempty"`
 
+	// Error Runtime or configuration error encountered while running the job
+	Error *string `json:"error,omitempty"`
+
 	// Format Output format of the job (plaintext, junit)
 	Format *SentinelRunJobFormat `json:"format,omitempty"`
 
@@ -2517,14 +2553,16 @@ type ListWorkbenchJobsParams struct {
 
 // ListClustersParams defines parameters for ListClusters.
 type ListClustersParams struct {
-	Q           *string                       `form:"q,omitempty" json:"q,omitempty"`
-	ProjectId   *string                       `form:"project_id,omitempty" json:"project_id,omitempty"`
-	Healthy     *bool                         `form:"healthy,omitempty" json:"healthy,omitempty"`
-	Tag         *string                       `form:"tag,omitempty" json:"tag,omitempty"`
-	Upgradeable *bool                         `form:"upgradeable,omitempty" json:"upgradeable,omitempty"`
-	Compliance  *ListClustersParamsCompliance `form:"compliance,omitempty" json:"compliance,omitempty"`
-	Page        *int                          `form:"page,omitempty" json:"page,omitempty"`
-	PerPage     *int                          `form:"per_page,omitempty" json:"per_page,omitempty"`
+	Q              *string                       `form:"q,omitempty" json:"q,omitempty"`
+	ProjectId      *string                       `form:"project_id,omitempty" json:"project_id,omitempty"`
+	Healthy        *bool                         `form:"healthy,omitempty" json:"healthy,omitempty"`
+	Tag            *string                       `form:"tag,omitempty" json:"tag,omitempty"`
+	Upgradeable    *bool                         `form:"upgradeable,omitempty" json:"upgradeable,omitempty"`
+	Compliance     *ListClustersParamsCompliance `form:"compliance,omitempty" json:"compliance,omitempty"`
+	MinHealthScore *int                          `form:"min_health_score,omitempty" json:"min_health_score,omitempty"`
+	MaxHealthScore *int                          `form:"max_health_score,omitempty" json:"max_health_score,omitempty"`
+	Page           *int                          `form:"page,omitempty" json:"page,omitempty"`
+	PerPage        *int                          `form:"per_page,omitempty" json:"per_page,omitempty"`
 }
 
 // ListClustersParamsCompliance defines parameters for ListClusters.
@@ -5716,6 +5754,38 @@ func NewListClustersRequest(server string, params *ListClustersParams) (*http.Re
 		if params.Compliance != nil {
 
 			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "compliance", runtime.ParamLocationQuery, *params.Compliance); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.MinHealthScore != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "min_health_score", runtime.ParamLocationQuery, *params.MinHealthScore); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.MaxHealthScore != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "max_health_score", runtime.ParamLocationQuery, *params.MaxHealthScore); err != nil {
 				return nil, err
 			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
 				return nil, err

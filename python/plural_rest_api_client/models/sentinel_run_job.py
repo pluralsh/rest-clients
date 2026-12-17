@@ -23,6 +23,7 @@ class SentinelRunJob:
         check (str | Unset): Name of the check this job belongs to
         cluster_id (str | Unset): ID of the cluster this job ran on
         completed_at (datetime.datetime | Unset): Timestamp when the job completed
+        error (str | Unset): Runtime or configuration error encountered while running the job
         format_ (SentinelRunJobFormat | Unset): Output format of the job (plaintext, junit)
         id (str | Unset): Unique identifier for the job
         inserted_at (datetime.datetime | Unset):
@@ -36,6 +37,7 @@ class SentinelRunJob:
     check: str | Unset = UNSET
     cluster_id: str | Unset = UNSET
     completed_at: datetime.datetime | Unset = UNSET
+    error: str | Unset = UNSET
     format_: SentinelRunJobFormat | Unset = UNSET
     id: str | Unset = UNSET
     inserted_at: datetime.datetime | Unset = UNSET
@@ -54,6 +56,8 @@ class SentinelRunJob:
         completed_at: str | Unset = UNSET
         if not isinstance(self.completed_at, Unset):
             completed_at = self.completed_at.isoformat()
+
+        error = self.error
 
         format_: str | Unset = UNSET
         if not isinstance(self.format_, Unset):
@@ -88,6 +92,8 @@ class SentinelRunJob:
             field_dict["cluster_id"] = cluster_id
         if completed_at is not UNSET:
             field_dict["completed_at"] = completed_at
+        if error is not UNSET:
+            field_dict["error"] = error
         if format_ is not UNSET:
             field_dict["format"] = format_
         if id is not UNSET:
@@ -120,6 +126,8 @@ class SentinelRunJob:
             completed_at = UNSET
         else:
             completed_at = datetime.datetime.fromisoformat(_completed_at)
+
+        error = d.pop("error", UNSET)
 
         _format_ = d.pop("format", UNSET)
         format_: SentinelRunJobFormat | Unset
@@ -161,6 +169,7 @@ class SentinelRunJob:
             check=check,
             cluster_id=cluster_id,
             completed_at=completed_at,
+            error=error,
             format_=format_,
             id=id,
             inserted_at=inserted_at,
