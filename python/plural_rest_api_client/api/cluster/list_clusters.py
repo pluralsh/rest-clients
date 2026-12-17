@@ -1,7 +1,7 @@
 from http import HTTPStatus
 from typing import Any
 
-import httpx
+import httpx2
 
 from ... import errors
 from ...client import AuthenticatedClient, Client
@@ -18,6 +18,8 @@ def _get_kwargs(
     tag: str | Unset = UNSET,
     upgradeable: bool | Unset = UNSET,
     compliance: ListClustersCompliance | Unset = UNSET,
+    min_health_score: int | Unset = UNSET,
+    max_health_score: int | Unset = UNSET,
     page: int | Unset = UNSET,
     per_page: int | Unset = UNSET,
 ) -> dict[str, Any]:
@@ -40,6 +42,10 @@ def _get_kwargs(
 
     params["compliance"] = json_compliance
 
+    params["min_health_score"] = min_health_score
+
+    params["max_health_score"] = max_health_score
+
     params["page"] = page
 
     params["per_page"] = per_page
@@ -56,7 +62,7 @@ def _get_kwargs(
 
 
 def _parse_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> ConsoleOpenAPICDClusterList | None:
     if response.status_code == 200:
         response_200 = ConsoleOpenAPICDClusterList.from_dict(response.json())
@@ -70,7 +76,7 @@ def _parse_response(
 
 
 def _build_response(
-    *, client: AuthenticatedClient | Client, response: httpx.Response
+    *, client: AuthenticatedClient | Client, response: httpx2.Response
 ) -> Response[ConsoleOpenAPICDClusterList]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -89,6 +95,8 @@ def sync_detailed(
     tag: str | Unset = UNSET,
     upgradeable: bool | Unset = UNSET,
     compliance: ListClustersCompliance | Unset = UNSET,
+    min_health_score: int | Unset = UNSET,
+    max_health_score: int | Unset = UNSET,
     page: int | Unset = UNSET,
     per_page: int | Unset = UNSET,
 ) -> Response[ConsoleOpenAPICDClusterList]:
@@ -100,12 +108,14 @@ def sync_detailed(
         tag (str | Unset):
         upgradeable (bool | Unset):
         compliance (ListClustersCompliance | Unset):
+        min_health_score (int | Unset):
+        max_health_score (int | Unset):
         page (int | Unset):
         per_page (int | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[ConsoleOpenAPICDClusterList]
@@ -118,6 +128,8 @@ def sync_detailed(
         tag=tag,
         upgradeable=upgradeable,
         compliance=compliance,
+        min_health_score=min_health_score,
+        max_health_score=max_health_score,
         page=page,
         per_page=per_page,
     )
@@ -138,6 +150,8 @@ def sync(
     tag: str | Unset = UNSET,
     upgradeable: bool | Unset = UNSET,
     compliance: ListClustersCompliance | Unset = UNSET,
+    min_health_score: int | Unset = UNSET,
+    max_health_score: int | Unset = UNSET,
     page: int | Unset = UNSET,
     per_page: int | Unset = UNSET,
 ) -> ConsoleOpenAPICDClusterList | None:
@@ -149,12 +163,14 @@ def sync(
         tag (str | Unset):
         upgradeable (bool | Unset):
         compliance (ListClustersCompliance | Unset):
+        min_health_score (int | Unset):
+        max_health_score (int | Unset):
         page (int | Unset):
         per_page (int | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         ConsoleOpenAPICDClusterList
@@ -168,6 +184,8 @@ def sync(
         tag=tag,
         upgradeable=upgradeable,
         compliance=compliance,
+        min_health_score=min_health_score,
+        max_health_score=max_health_score,
         page=page,
         per_page=per_page,
     ).parsed
@@ -182,6 +200,8 @@ async def asyncio_detailed(
     tag: str | Unset = UNSET,
     upgradeable: bool | Unset = UNSET,
     compliance: ListClustersCompliance | Unset = UNSET,
+    min_health_score: int | Unset = UNSET,
+    max_health_score: int | Unset = UNSET,
     page: int | Unset = UNSET,
     per_page: int | Unset = UNSET,
 ) -> Response[ConsoleOpenAPICDClusterList]:
@@ -193,12 +213,14 @@ async def asyncio_detailed(
         tag (str | Unset):
         upgradeable (bool | Unset):
         compliance (ListClustersCompliance | Unset):
+        min_health_score (int | Unset):
+        max_health_score (int | Unset):
         page (int | Unset):
         per_page (int | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         Response[ConsoleOpenAPICDClusterList]
@@ -211,6 +233,8 @@ async def asyncio_detailed(
         tag=tag,
         upgradeable=upgradeable,
         compliance=compliance,
+        min_health_score=min_health_score,
+        max_health_score=max_health_score,
         page=page,
         per_page=per_page,
     )
@@ -229,6 +253,8 @@ async def asyncio(
     tag: str | Unset = UNSET,
     upgradeable: bool | Unset = UNSET,
     compliance: ListClustersCompliance | Unset = UNSET,
+    min_health_score: int | Unset = UNSET,
+    max_health_score: int | Unset = UNSET,
     page: int | Unset = UNSET,
     per_page: int | Unset = UNSET,
 ) -> ConsoleOpenAPICDClusterList | None:
@@ -240,12 +266,14 @@ async def asyncio(
         tag (str | Unset):
         upgradeable (bool | Unset):
         compliance (ListClustersCompliance | Unset):
+        min_health_score (int | Unset):
+        max_health_score (int | Unset):
         page (int | Unset):
         per_page (int | Unset):
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
-        httpx.TimeoutException: If the request takes longer than Client.timeout.
+        httpx2.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
         ConsoleOpenAPICDClusterList
@@ -260,6 +288,8 @@ async def asyncio(
             tag=tag,
             upgradeable=upgradeable,
             compliance=compliance,
+            min_health_score=min_health_score,
+            max_health_score=max_health_score,
             page=page,
             per_page=per_page,
         )

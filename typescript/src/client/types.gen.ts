@@ -51,6 +51,14 @@ export type AgentRun = {
      */
     branch?: string;
     /**
+     * Instance allocated to a devbox-backed run
+     */
+    devbox_instance_id?: string;
+    /**
+     * Console thread created for a devbox-backed run
+     */
+    devbox_instance_session_id?: string;
+    /**
      * Error message if the agent run failed
      */
     error?: string;
@@ -91,6 +99,10 @@ export type AgentRun = {
      * The git repository URL the agent is working on
      */
     repository?: string;
+    /**
+     * Execution backend selected for this run
+     */
+    runner_type?: 'kubernetes' | 'devbox';
     /**
      * ID of the runtime executing this agent run
      */
@@ -182,6 +194,10 @@ export type AgentRuntime = {
      * Human-readable name of this runtime
      */
     name?: string;
+    /**
+     * Execution backend for new runs
+     */
+    runner_type?: 'kubernetes' | 'devbox';
     /**
      * Type of agent runtime (claude, opencode, gemini, custom)
      */
@@ -439,6 +455,10 @@ export type Cluster = {
      * A short, unique human readable name used to identify this cluster
      */
     handle?: string;
+    /**
+     * The health score of this cluster from 0 to 100
+     */
+    health_score?: number;
     /**
      * Unique identifier for the cluster
      */
@@ -1981,6 +2001,10 @@ export type SentinelRunJob = {
      */
     completed_at?: string;
     /**
+     * Runtime or configuration error encountered while running the job
+     */
+    error?: string;
+    /**
      * Output format of the job (plaintext, junit)
      */
     format?: 'plaintext' | 'junit';
@@ -3150,6 +3174,8 @@ export type ListClustersData = {
         tag?: string;
         upgradeable?: boolean;
         compliance?: 'latest' | 'compliant' | 'outdated';
+        min_health_score?: number;
+        max_health_score?: number;
         page?: number;
         per_page?: number;
     };

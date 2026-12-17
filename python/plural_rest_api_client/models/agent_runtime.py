@@ -8,6 +8,7 @@ from attrs import define as _attrs_define
 from attrs import field as _attrs_field
 from typing_extensions import Self
 
+from ..models.agent_runtime_runner_type import AgentRuntimeRunnerType
 from ..models.agent_runtime_type import AgentRuntimeType
 from ..types import UNSET, Unset
 
@@ -31,6 +32,7 @@ class AgentRuntime:
         inserted_at (datetime.datetime | Unset):
         model (WorkbenchJobModel | Unset): Model override for a workbench job
         name (str | Unset): Human-readable name of this runtime
+        runner_type (AgentRuntimeRunnerType | Unset): Execution backend for new runs
         type_ (AgentRuntimeType | Unset): Type of agent runtime (claude, opencode, gemini, custom)
         updated_at (datetime.datetime | Unset):
     """
@@ -43,6 +45,7 @@ class AgentRuntime:
     inserted_at: datetime.datetime | Unset = UNSET
     model: WorkbenchJobModel | Unset = UNSET
     name: str | Unset = UNSET
+    runner_type: AgentRuntimeRunnerType | Unset = UNSET
     type_: AgentRuntimeType | Unset = UNSET
     updated_at: datetime.datetime | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
@@ -69,6 +72,10 @@ class AgentRuntime:
             model = self.model.to_dict()
 
         name = self.name
+
+        runner_type: str | Unset = UNSET
+        if not isinstance(self.runner_type, Unset):
+            runner_type = self.runner_type.value
 
         type_: str | Unset = UNSET
         if not isinstance(self.type_, Unset):
@@ -97,6 +104,8 @@ class AgentRuntime:
             field_dict["model"] = model
         if name is not UNSET:
             field_dict["name"] = name
+        if runner_type is not UNSET:
+            field_dict["runner_type"] = runner_type
         if type_ is not UNSET:
             field_dict["type"] = type_
         if updated_at is not UNSET:
@@ -135,6 +144,13 @@ class AgentRuntime:
 
         name = d.pop("name", UNSET)
 
+        _runner_type = d.pop("runner_type", UNSET)
+        runner_type: AgentRuntimeRunnerType | Unset
+        if isinstance(_runner_type, Unset):
+            runner_type = UNSET
+        else:
+            runner_type = AgentRuntimeRunnerType(_runner_type)
+
         _type_ = d.pop("type", UNSET)
         type_: AgentRuntimeType | Unset
         if isinstance(_type_, Unset):
@@ -158,6 +174,7 @@ class AgentRuntime:
             inserted_at=inserted_at,
             model=model,
             name=name,
+            runner_type=runner_type,
             type_=type_,
             updated_at=updated_at,
         )
