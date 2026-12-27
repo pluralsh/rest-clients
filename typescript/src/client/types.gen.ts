@@ -51,6 +51,14 @@ export type AgentRun = {
      */
     branch?: string;
     /**
+     * Instance allocated to a devbox-backed run
+     */
+    devbox_instance_id?: string;
+    /**
+     * Console thread created for a devbox-backed run
+     */
+    devbox_instance_session_id?: string;
+    /**
      * Error message if the agent run failed
      */
     error?: string;
@@ -91,6 +99,10 @@ export type AgentRun = {
      * The git repository URL the agent is working on
      */
     repository?: string;
+    /**
+     * Execution backend selected for this run
+     */
+    runner_type?: 'kubernetes' | 'devbox';
     /**
      * ID of the runtime executing this agent run
      */
@@ -182,6 +194,10 @@ export type AgentRuntime = {
      * Human-readable name of this runtime
      */
     name?: string;
+    /**
+     * Execution backend for new runs
+     */
+    runner_type?: 'kubernetes' | 'devbox';
     /**
      * Type of agent runtime (claude, opencode, gemini, custom)
      */
@@ -440,6 +456,10 @@ export type Cluster = {
      */
     handle?: string;
     /**
+     * The health score of this cluster from 0 to 100
+     */
+    health_score?: number;
+    /**
      * Unique identifier for the cluster
      */
     id?: string;
@@ -668,6 +688,34 @@ export type ConsoleOpenApiAiAgentSessionList = {
 };
 
 /**
+ * A paginated list of devboxes
+ */
+export type ConsoleOpenApiAiDevboxList = {
+    data?: Array<Devbox>;
+};
+
+/**
+ * A paginated list of devbox instances
+ */
+export type ConsoleOpenApiAiDevboxInstanceList = {
+    data?: Array<DevboxInstance>;
+};
+
+/**
+ * A paginated list of devbox snapshots
+ */
+export type ConsoleOpenApiAiDevboxSnapshotList = {
+    data?: Array<DevboxSnapshot>;
+};
+
+/**
+ * A list of devbox threads
+ */
+export type ConsoleOpenApiAiDevboxThreadList = {
+    data?: Array<DevboxThread>;
+};
+
+/**
  * A paginated list of sentinels
  */
 export type ConsoleOpenApiAiSentinelList = {
@@ -849,6 +897,402 @@ export type CreatePullRequestInput = {
      * Repository identifier (overrides default)
      */
     identifier?: string;
+};
+
+/**
+ * Devbox
+ *
+ * A sandbox template that workbenches start instances of
+ */
+export type Devbox = {
+    /**
+     * Repositories instances of this devbox may check out
+     */
+    allowed_repositories?: Array<string>;
+    /**
+     * Whether instances have a browser
+     */
+    browser?: boolean;
+    /**
+     * ID of the cluster the devbox runs on
+     */
+    cluster_id?: string;
+    /**
+     * The devbox-daemon version new and updated instances run
+     */
+    daemon_version?: string;
+    /**
+     * Unique identifier for the devbox
+     */
+    id?: string;
+    /**
+     * The image instances boot from
+     */
+    image?: string;
+    inserted_at?: string;
+    /**
+     * When the devbox runner last reported in
+     */
+    last_heartbeat_at?: string;
+    /**
+     * The most live instances of this devbox
+     */
+    max_instances?: number;
+    /**
+     * Name of the devbox, unique within its cluster
+     */
+    name?: string;
+    /**
+     * The number of the template revision new instances start from
+     */
+    revision?: number;
+    /**
+     * Status of the devbox runner
+     */
+    status?: 'pending' | 'ready' | 'degraded' | 'failed';
+    /**
+     * The template revision new instances start from
+     */
+    template_revision?: string;
+    updated_at?: string;
+};
+
+/**
+ * DevboxInstance
+ *
+ * A running (or suspended, or ended) sandbox started from a devbox for a workbench
+ */
+export type DevboxInstance = {
+    /**
+     * The instance's default agent
+     */
+    agent?: 'claude' | 'codex' | 'opencode' | 'gemini' | 'pi' | 'agy';
+    /**
+     * When the instance last woke up
+     */
+    awake_since?: string;
+    /**
+     * When the instance ended
+     */
+    completed_at?: string;
+    /**
+     * The devbox-daemon version the instance runs
+     */
+    daemon_version?: string;
+    /**
+     * ID of the devbox the instance was started from
+     */
+    devbox_id?: string;
+    /**
+     * requires_action if any thread needs a person
+     */
+    foreground_state?: 'idle' | 'running' | 'requires_action';
+    /**
+     * Unique identifier for the instance
+     */
+    id?: string;
+    inserted_at?: string;
+    /**
+     * When a keep-awake request on the instance ends
+     */
+    keep_awake_until?: string;
+    /**
+     * When the instance last did anything
+     */
+    last_activity_at?: string;
+    /**
+     * The most threads that run at once
+     */
+    max_running_threads?: number;
+    /**
+     * Name of the instance
+     */
+    name?: string;
+    /**
+     * Repositories checked out in the instance
+     */
+    repositories?: Array<string>;
+    /**
+     * The model requested for the instance's agent
+     */
+    requested_model?: string;
+    /**
+     * Number of threads running a turn
+     */
+    running_threads?: number;
+    /**
+     * The summary in one short sentence
+     */
+    short_summary?: string;
+    /**
+     * ID of the snapshot the instance was restored from, if any
+     */
+    snapshot_id?: string;
+    /**
+     * When the instance started
+     */
+    started_at?: string;
+    /**
+     * Lifecycle status of the instance
+     */
+    status?: 'pending' | 'provisioning' | 'running' | 'suspended' | 'snapshotting' | 'completed' | 'failed' | 'cancelled';
+    /**
+     * Why the instance is in its status
+     */
+    status_reason?: string;
+    /**
+     * An AI-written account of what the instance has been doing
+     */
+    summary?: string;
+    /**
+     * When the instance was last suspended
+     */
+    suspended_at?: string;
+    /**
+     * The template revision the instance runs
+     */
+    template_revision?: string;
+    updated_at?: string;
+    /**
+     * ID of the user who started the instance
+     */
+    user_id?: string;
+    /**
+     * Number of threads waiting on a person
+     */
+    waiting_threads?: number;
+    /**
+     * ID of the workbench the instance belongs to
+     */
+    workbench_id?: string;
+};
+
+/**
+ * DevboxInstanceInput
+ *
+ * Input for starting a devbox instance on a workbench, or restoring one from a snapshot
+ */
+export type DevboxInstanceInput = {
+    /**
+     * Defaults to the devbox's default agent
+     */
+    agent?: 'claude' | 'codex' | 'opencode' | 'gemini' | 'pi' | 'agy';
+    /**
+     * The attached devbox to start (defaults to the snapshot's devbox when restoring)
+     */
+    devbox_id?: string;
+    /**
+     * The most threads that run at once
+     */
+    max_running_threads?: number;
+    /**
+     * Defaults to the agent's default model
+     */
+    model?: string;
+    /**
+     * Name of the instance
+     */
+    name?: string;
+    /**
+     * Defaults to the workbench's coding repositories allowed on the devbox
+     */
+    repositories?: Array<string>;
+};
+
+/**
+ * DevboxKeepAwakeInput
+ *
+ * Keeps an instance awake until a time, clamped to the devbox's limits
+ */
+export type DevboxKeepAwakeInput = {
+    /**
+     * When the instance may be suspended again
+     */
+    until: string;
+};
+
+/**
+ * DevboxPromptInput
+ *
+ * A prompt for a devbox thread, queued if its agent is busy
+ */
+export type DevboxPromptInput = {
+    /**
+     * The prompt text
+     */
+    prompt: string;
+    /**
+     * A client-chosen id for the prompt; sending the same id again is a no-op
+     */
+    prompt_id?: string;
+};
+
+/**
+ * DevboxSnapshot
+ *
+ * A saved copy of an instance, which new instances can be restored from
+ */
+export type DevboxSnapshot = {
+    /**
+     * ID of the devbox the snapshot was taken from
+     */
+    devbox_id?: string;
+    /**
+     * Why the snapshot failed, if it did
+     */
+    error?: string;
+    /**
+     * Whether the snapshot keeps memory or only the filesystem
+     */
+    fidelity?: 'memory' | 'filesystem';
+    /**
+     * Unique identifier for the snapshot
+     */
+    id?: string;
+    inserted_at?: string;
+    /**
+     * ID of the instance the snapshot was taken of
+     */
+    instance_id?: string;
+    /**
+     * Name of the snapshot
+     */
+    name?: string;
+    /**
+     * Size of the snapshot in bytes
+     */
+    size_bytes?: number;
+    /**
+     * Status of the snapshot
+     */
+    status?: 'pending' | 'ready' | 'failed' | 'deleting';
+    /**
+     * The template revision the snapshot was taken at
+     */
+    template_revision?: string;
+    updated_at?: string;
+    /**
+     * ID of the user who took the snapshot
+     */
+    user_id?: string;
+    /**
+     * ID of the workbench the snapshot belongs to
+     */
+    workbench_id?: string;
+};
+
+/**
+ * DevboxSnapshotInput
+ *
+ * Input for snapshotting a devbox instance
+ */
+export type DevboxSnapshotInput = {
+    /**
+     * Name of the snapshot
+     */
+    name?: string;
+};
+
+/**
+ * DevboxThread
+ *
+ * An agent session in a devbox instance, or (as a subagent) one spawned by another
+ */
+export type DevboxThread = {
+    /**
+     * The thread's title
+     */
+    title?: string;
+    /**
+     * The thread's agent
+     */
+    agent?: 'claude' | 'codex' | 'opencode' | 'gemini' | 'pi' | 'agy';
+    /**
+     * The thread's working directory
+     */
+    cwd?: string;
+    /**
+     * Whether the thread is idle, running, or needs a person
+     */
+    foreground_state?: 'idle' | 'running' | 'requires_action';
+    /**
+     * Unique identifier for the thread
+     */
+    id?: string;
+    inserted_at?: string;
+    /**
+     * ID of the instance the thread runs in
+     */
+    instance_id?: string;
+    /**
+     * Whether this is a thread or a subagent
+     */
+    kind?: 'thread' | 'subagent';
+    /**
+     * When the thread last did anything
+     */
+    last_activity_at?: string;
+    /**
+     * For subagents, ID of the thread that spawned it
+     */
+    parent_id?: string;
+    /**
+     * The agent's session id, unset while a waiting thread hasn't started
+     */
+    session_id?: string;
+    /**
+     * Where the thread sits in its lifecycle
+     */
+    stage?: string;
+    /**
+     * Status of the thread
+     */
+    status?: 'active' | 'waiting' | 'closed' | 'deleted';
+    /**
+     * Why the thread's last turn stopped
+     */
+    stop_reason?: string;
+    updated_at?: string;
+    /**
+     * ID of the user who started the thread
+     */
+    user_id?: string;
+    /**
+     * Repositories the thread has its own worktree of
+     */
+    worktree_repos?: Array<string>;
+};
+
+/**
+ * DevboxThreadInput
+ *
+ * Input for starting a thread in a devbox instance
+ */
+export type DevboxThreadInput = {
+    /**
+     * Title of the thread
+     */
+    title?: string;
+    /**
+     * Defaults to the instance's agent
+     */
+    agent?: 'claude' | 'codex' | 'opencode' | 'gemini' | 'pi' | 'agy';
+    /**
+     * ~ or ~/<repository>
+     */
+    cwd?: string;
+    /**
+     * Defaults to the agent's default model
+     */
+    model?: string;
+    /**
+     * An optional first prompt
+     */
+    prompt?: string;
+    /**
+     * Repositories to give the thread its own worktree of
+     */
+    worktree_repos?: Array<string>;
 };
 
 /**
@@ -1981,6 +2425,10 @@ export type SentinelRunJob = {
      */
     completed_at?: string;
     /**
+     * Runtime or configuration error encountered while running the job
+     */
+    error?: string;
+    /**
      * Output format of the job (plaintext, junit)
      */
     format?: 'plaintext' | 'junit';
@@ -2731,6 +3179,300 @@ export type WorkbenchJobResultTodo = {
     done?: boolean;
 };
 
+export type ListDevboxesData = {
+    body?: never;
+    path?: never;
+    query?: {
+        q?: string;
+        cluster_id?: string;
+        workbench_id?: string;
+        page?: number;
+        per_page?: number;
+    };
+    url: '/v1/api/ai/devboxes';
+};
+
+export type ListDevboxesResponses = {
+    /**
+     * no description
+     */
+    200: ConsoleOpenApiAiDevboxList;
+};
+
+export type ListDevboxesResponse = ListDevboxesResponses[keyof ListDevboxesResponses];
+
+export type GetDevboxInstanceData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/api/ai/devboxes/instances/{id}';
+};
+
+export type GetDevboxInstanceResponses = {
+    /**
+     * no description
+     */
+    200: DevboxInstance;
+};
+
+export type GetDevboxInstanceResponse = GetDevboxInstanceResponses[keyof GetDevboxInstanceResponses];
+
+export type CancelDevboxInstanceData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/api/ai/devboxes/instances/{id}/cancel';
+};
+
+export type CancelDevboxInstanceResponses = {
+    /**
+     * no description
+     */
+    200: DevboxInstance;
+};
+
+export type CancelDevboxInstanceResponse = CancelDevboxInstanceResponses[keyof CancelDevboxInstanceResponses];
+
+export type CancelDevboxKeepAwakeData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/api/ai/devboxes/instances/{id}/keepawake';
+};
+
+export type CancelDevboxKeepAwakeResponses = {
+    /**
+     * no description
+     */
+    200: DevboxInstance;
+};
+
+export type CancelDevboxKeepAwakeResponse = CancelDevboxKeepAwakeResponses[keyof CancelDevboxKeepAwakeResponses];
+
+export type KeepDevboxInstanceAwakeData = {
+    body: DevboxKeepAwakeInput;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/api/ai/devboxes/instances/{id}/keepawake';
+};
+
+export type KeepDevboxInstanceAwakeResponses = {
+    /**
+     * no description
+     */
+    200: DevboxInstance;
+};
+
+export type KeepDevboxInstanceAwakeResponse = KeepDevboxInstanceAwakeResponses[keyof KeepDevboxInstanceAwakeResponses];
+
+export type ResumeDevboxInstanceData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/api/ai/devboxes/instances/{id}/resume';
+};
+
+export type ResumeDevboxInstanceResponses = {
+    /**
+     * no description
+     */
+    200: DevboxInstance;
+};
+
+export type ResumeDevboxInstanceResponse = ResumeDevboxInstanceResponses[keyof ResumeDevboxInstanceResponses];
+
+export type CreateDevboxSnapshotData = {
+    body: DevboxSnapshotInput;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/api/ai/devboxes/instances/{id}/snapshots';
+};
+
+export type CreateDevboxSnapshotResponses = {
+    /**
+     * no description
+     */
+    200: DevboxSnapshot;
+};
+
+export type CreateDevboxSnapshotResponse = CreateDevboxSnapshotResponses[keyof CreateDevboxSnapshotResponses];
+
+export type SuspendDevboxInstanceData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/api/ai/devboxes/instances/{id}/suspend';
+};
+
+export type SuspendDevboxInstanceResponses = {
+    /**
+     * no description
+     */
+    200: DevboxInstance;
+};
+
+export type SuspendDevboxInstanceResponse = SuspendDevboxInstanceResponses[keyof SuspendDevboxInstanceResponses];
+
+export type ListDevboxThreadsData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: {
+        include_deleted?: boolean;
+    };
+    url: '/v1/api/ai/devboxes/instances/{id}/threads';
+};
+
+export type ListDevboxThreadsResponses = {
+    /**
+     * no description
+     */
+    200: ConsoleOpenApiAiDevboxThreadList;
+};
+
+export type ListDevboxThreadsResponse = ListDevboxThreadsResponses[keyof ListDevboxThreadsResponses];
+
+export type CreateDevboxThreadData = {
+    body: DevboxThreadInput;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/api/ai/devboxes/instances/{id}/threads';
+};
+
+export type CreateDevboxThreadResponses = {
+    /**
+     * no description
+     */
+    200: DevboxThread;
+};
+
+export type CreateDevboxThreadResponse = CreateDevboxThreadResponses[keyof CreateDevboxThreadResponses];
+
+export type DeleteDevboxSnapshotData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/api/ai/devboxes/snapshots/{id}';
+};
+
+export type DeleteDevboxSnapshotResponses = {
+    /**
+     * no description
+     */
+    200: DevboxSnapshot;
+};
+
+export type DeleteDevboxSnapshotResponse = DeleteDevboxSnapshotResponses[keyof DeleteDevboxSnapshotResponses];
+
+export type GetDevboxSnapshotData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/api/ai/devboxes/snapshots/{id}';
+};
+
+export type GetDevboxSnapshotResponses = {
+    /**
+     * no description
+     */
+    200: DevboxSnapshot;
+};
+
+export type GetDevboxSnapshotResponse = GetDevboxSnapshotResponses[keyof GetDevboxSnapshotResponses];
+
+export type RestoreDevboxSnapshotData = {
+    body: DevboxInstanceInput;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/api/ai/devboxes/snapshots/{id}/restore';
+};
+
+export type RestoreDevboxSnapshotResponses = {
+    /**
+     * no description
+     */
+    200: DevboxInstance;
+};
+
+export type RestoreDevboxSnapshotResponse = RestoreDevboxSnapshotResponses[keyof RestoreDevboxSnapshotResponses];
+
+export type GetDevboxThreadData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/api/ai/devboxes/threads/{id}';
+};
+
+export type GetDevboxThreadResponses = {
+    /**
+     * no description
+     */
+    200: DevboxThread;
+};
+
+export type GetDevboxThreadResponse = GetDevboxThreadResponses[keyof GetDevboxThreadResponses];
+
+export type PromptDevboxThreadData = {
+    body: DevboxPromptInput;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/api/ai/devboxes/threads/{id}/prompts';
+};
+
+export type PromptDevboxThreadResponses = {
+    /**
+     * no description
+     */
+    200: DevboxThread;
+};
+
+export type PromptDevboxThreadResponse = PromptDevboxThreadResponses[keyof PromptDevboxThreadResponses];
+
+export type GetDevboxData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/api/ai/devboxes/{id}';
+};
+
+export type GetDevboxResponses = {
+    /**
+     * no description
+     */
+    200: Devbox;
+};
+
+export type GetDevboxResponse = GetDevboxResponses[keyof GetDevboxResponses];
+
 export type ListAgentRunsData = {
     body?: never;
     path?: never;
@@ -3101,6 +3843,69 @@ export type GetWorkbenchResponses = {
 
 export type GetWorkbenchResponse = GetWorkbenchResponses[keyof GetWorkbenchResponses];
 
+export type ListDevboxInstancesData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: {
+        status?: 'pending' | 'provisioning' | 'running' | 'suspended' | 'snapshotting' | 'completed' | 'failed' | 'cancelled';
+        mine?: boolean;
+        include_ended?: boolean;
+        page?: number;
+        per_page?: number;
+    };
+    url: '/v1/api/ai/workbenches/{id}/devboxes/instances';
+};
+
+export type ListDevboxInstancesResponses = {
+    /**
+     * no description
+     */
+    200: ConsoleOpenApiAiDevboxInstanceList;
+};
+
+export type ListDevboxInstancesResponse = ListDevboxInstancesResponses[keyof ListDevboxInstancesResponses];
+
+export type CreateDevboxInstanceData = {
+    body: DevboxInstanceInput;
+    path: {
+        id: string;
+    };
+    query?: never;
+    url: '/v1/api/ai/workbenches/{id}/devboxes/instances';
+};
+
+export type CreateDevboxInstanceResponses = {
+    /**
+     * no description
+     */
+    200: DevboxInstance;
+};
+
+export type CreateDevboxInstanceResponse = CreateDevboxInstanceResponses[keyof CreateDevboxInstanceResponses];
+
+export type ListDevboxSnapshotsData = {
+    body?: never;
+    path: {
+        id: string;
+    };
+    query?: {
+        page?: number;
+        per_page?: number;
+    };
+    url: '/v1/api/ai/workbenches/{id}/devboxes/snapshots';
+};
+
+export type ListDevboxSnapshotsResponses = {
+    /**
+     * no description
+     */
+    200: ConsoleOpenApiAiDevboxSnapshotList;
+};
+
+export type ListDevboxSnapshotsResponse = ListDevboxSnapshotsResponses[keyof ListDevboxSnapshotsResponses];
+
 export type ListWorkbenchJobsData = {
     body?: never;
     path: {
@@ -3150,6 +3955,8 @@ export type ListClustersData = {
         tag?: string;
         upgradeable?: boolean;
         compliance?: 'latest' | 'compliant' | 'outdated';
+        min_health_score?: number;
+        max_health_score?: number;
         page?: number;
         per_page?: number;
     };
