@@ -4,8 +4,8 @@ import { type DefaultError, type InfiniteData, infiniteQueryOptions, queryOption
 import type { AxiosError } from 'axios';
 
 import { client } from '../client.gen.js';
-import { createAgentRun, createAgentSession, createCluster, createClusterUpgrade, createGitRepository, createGlobalService, createQueuedPrompt, createScmConnection, createService, createServiceAccountAccessToken, createStack, createWorkbenchJob, deleteCatalog, deleteCluster, deleteGitRepository, deleteGlobalService, deleteQueuedPrompt, deleteScmConnection, deleteService, deleteStack, getAgentRun, getAgentRuntime, getAgentSession, getCatalog, getCluster, getClusterUpgrade, getGitRepository, getGitRepositoryByUrl, getGlobalService, getHelmRepository, getHelmRepositoryByUrl, getPipeline, getPipelineByName, getPrAutomation, getPrAutomationByName, getProject, getPullRequest, getScmConnection, getSentinel, getSentinelByName, getSentinelRun, getService, getServiceAccount, getServiceAccountByEmail, getStack, getWorkbench, getWorkbenchByName, getWorkbenchJob, invokePrAutomation, listAgentRuns, listAgentRuntimes, listAgentSessions, listCatalogs, listClusters, listGitRepositories, listGlobalServices, listHelmRepositories, listPipelines, listPrAutomations, listPrAutomationsForCatalog, listProjects, listPullRequests, listScmConnections, listSentinelRuns, listSentinels, listServiceAccounts, listServices, listStacks, listWorkbenches, listWorkbenchJobs, me, type Options, restoreStack, resyncStack, syncGlobalService, triggerPipeline, triggerSentinel, triggerStackRun, updateCatalog, updateCluster, updateGitRepository, updateGlobalService, updateScmConnection, updateService, updateStack, upsertCatalog, upsertHelmRepository } from '../sdk.gen.js';
-import type { CreateAgentRunData, CreateAgentRunResponse, CreateAgentSessionData, CreateAgentSessionResponse, CreateClusterData, CreateClusterResponse, CreateClusterUpgradeData, CreateClusterUpgradeResponse, CreateGitRepositoryData, CreateGitRepositoryResponse, CreateGlobalServiceData, CreateGlobalServiceResponse, CreateQueuedPromptData, CreateQueuedPromptResponse, CreateScmConnectionData, CreateScmConnectionResponse, CreateServiceAccountAccessTokenData, CreateServiceAccountAccessTokenResponse, CreateServiceData, CreateServiceResponse, CreateStackData, CreateStackResponse, CreateWorkbenchJobData, CreateWorkbenchJobResponse, DeleteCatalogData, DeleteCatalogResponse, DeleteClusterData, DeleteClusterResponse, DeleteGitRepositoryData, DeleteGitRepositoryResponse, DeleteGlobalServiceData, DeleteGlobalServiceResponse, DeleteQueuedPromptData, DeleteQueuedPromptResponse, DeleteScmConnectionData, DeleteScmConnectionResponse, DeleteServiceData, DeleteServiceResponse, DeleteStackData, DeleteStackResponse, GetAgentRunData, GetAgentRunResponse, GetAgentRuntimeData, GetAgentRuntimeResponse, GetAgentSessionData, GetAgentSessionResponse, GetCatalogData, GetCatalogResponse, GetClusterData, GetClusterResponse, GetClusterUpgradeData, GetClusterUpgradeResponse, GetGitRepositoryByUrlData, GetGitRepositoryByUrlResponse, GetGitRepositoryData, GetGitRepositoryResponse, GetGlobalServiceData, GetGlobalServiceResponse, GetHelmRepositoryByUrlData, GetHelmRepositoryByUrlResponse, GetHelmRepositoryData, GetHelmRepositoryResponse, GetPipelineByNameData, GetPipelineByNameResponse, GetPipelineData, GetPipelineResponse, GetPrAutomationByNameData, GetPrAutomationByNameResponse, GetPrAutomationData, GetPrAutomationResponse, GetProjectData, GetProjectResponse, GetPullRequestData, GetPullRequestResponse, GetScmConnectionData, GetScmConnectionResponse, GetSentinelByNameData, GetSentinelByNameResponse, GetSentinelData, GetSentinelResponse, GetSentinelRunData, GetSentinelRunResponse, GetServiceAccountByEmailData, GetServiceAccountByEmailResponse, GetServiceAccountData, GetServiceAccountResponse, GetServiceData, GetServiceResponse, GetStackData, GetStackResponse, GetWorkbenchByNameData, GetWorkbenchByNameResponse, GetWorkbenchData, GetWorkbenchJobData, GetWorkbenchJobResponse, GetWorkbenchResponse, InvokePrAutomationData, InvokePrAutomationResponse, ListAgentRunsData, ListAgentRunsResponse, ListAgentRuntimesData, ListAgentRuntimesResponse, ListAgentSessionsData, ListAgentSessionsResponse, ListCatalogsData, ListCatalogsResponse, ListClustersData, ListClustersResponse, ListGitRepositoriesData, ListGitRepositoriesResponse, ListGlobalServicesData, ListGlobalServicesResponse, ListHelmRepositoriesData, ListHelmRepositoriesResponse, ListPipelinesData, ListPipelinesResponse, ListPrAutomationsData, ListPrAutomationsForCatalogData, ListPrAutomationsForCatalogResponse, ListPrAutomationsResponse, ListProjectsData, ListProjectsResponse, ListPullRequestsData, ListPullRequestsResponse, ListScmConnectionsData, ListScmConnectionsResponse, ListSentinelRunsData, ListSentinelRunsResponse, ListSentinelsData, ListSentinelsResponse, ListServiceAccountsData, ListServiceAccountsResponse, ListServicesData, ListServicesResponse, ListStacksData, ListStacksResponse, ListWorkbenchesData, ListWorkbenchesResponse, ListWorkbenchJobsData, ListWorkbenchJobsResponse, MeData, MeResponse, RestoreStackData, RestoreStackResponse, ResyncStackData, ResyncStackResponse, SyncGlobalServiceData, SyncGlobalServiceResponse, TriggerPipelineData, TriggerPipelineResponse, TriggerSentinelData, TriggerSentinelResponse, TriggerStackRunData, TriggerStackRunResponse, UpdateCatalogData, UpdateCatalogResponse, UpdateClusterData, UpdateClusterResponse, UpdateGitRepositoryData, UpdateGitRepositoryResponse, UpdateGlobalServiceData, UpdateGlobalServiceResponse, UpdateScmConnectionData, UpdateScmConnectionResponse, UpdateServiceData, UpdateServiceResponse, UpdateStackData, UpdateStackResponse, UpsertCatalogData, UpsertCatalogResponse, UpsertHelmRepositoryData, UpsertHelmRepositoryResponse } from '../types.gen.js';
+import { cancelDevboxInstance, cancelDevboxKeepAwake, createAgentRun, createAgentSession, createCluster, createClusterUpgrade, createDevboxInstance, createDevboxSnapshot, createDevboxThread, createGitRepository, createGlobalService, createQueuedPrompt, createScmConnection, createService, createServiceAccountAccessToken, createStack, createWorkbenchJob, deleteCatalog, deleteCluster, deleteDevboxSnapshot, deleteGitRepository, deleteGlobalService, deleteQueuedPrompt, deleteScmConnection, deleteService, deleteStack, getAgentRun, getAgentRuntime, getAgentSession, getCatalog, getCluster, getClusterUpgrade, getDevbox, getDevboxInstance, getDevboxSnapshot, getDevboxThread, getGitRepository, getGitRepositoryByUrl, getGlobalService, getHelmRepository, getHelmRepositoryByUrl, getPipeline, getPipelineByName, getPrAutomation, getPrAutomationByName, getProject, getPullRequest, getScmConnection, getSentinel, getSentinelByName, getSentinelRun, getService, getServiceAccount, getServiceAccountByEmail, getStack, getWorkbench, getWorkbenchByName, getWorkbenchJob, invokePrAutomation, keepDevboxInstanceAwake, listAgentRuns, listAgentRuntimes, listAgentSessions, listCatalogs, listClusters, listDevboxes, listDevboxInstances, listDevboxSnapshots, listDevboxThreads, listGitRepositories, listGlobalServices, listHelmRepositories, listPipelines, listPrAutomations, listPrAutomationsForCatalog, listProjects, listPullRequests, listScmConnections, listSentinelRuns, listSentinels, listServiceAccounts, listServices, listStacks, listWorkbenches, listWorkbenchJobs, me, type Options, promptDevboxThread, restoreDevboxSnapshot, restoreStack, resumeDevboxInstance, resyncStack, suspendDevboxInstance, syncGlobalService, triggerPipeline, triggerSentinel, triggerStackRun, updateCatalog, updateCluster, updateGitRepository, updateGlobalService, updateScmConnection, updateService, updateStack, upsertCatalog, upsertHelmRepository } from '../sdk.gen.js';
+import type { CancelDevboxInstanceData, CancelDevboxInstanceResponse, CancelDevboxKeepAwakeData, CancelDevboxKeepAwakeResponse, CreateAgentRunData, CreateAgentRunResponse, CreateAgentSessionData, CreateAgentSessionResponse, CreateClusterData, CreateClusterResponse, CreateClusterUpgradeData, CreateClusterUpgradeResponse, CreateDevboxInstanceData, CreateDevboxInstanceResponse, CreateDevboxSnapshotData, CreateDevboxSnapshotResponse, CreateDevboxThreadData, CreateDevboxThreadResponse, CreateGitRepositoryData, CreateGitRepositoryResponse, CreateGlobalServiceData, CreateGlobalServiceResponse, CreateQueuedPromptData, CreateQueuedPromptResponse, CreateScmConnectionData, CreateScmConnectionResponse, CreateServiceAccountAccessTokenData, CreateServiceAccountAccessTokenResponse, CreateServiceData, CreateServiceResponse, CreateStackData, CreateStackResponse, CreateWorkbenchJobData, CreateWorkbenchJobResponse, DeleteCatalogData, DeleteCatalogResponse, DeleteClusterData, DeleteClusterResponse, DeleteDevboxSnapshotData, DeleteDevboxSnapshotResponse, DeleteGitRepositoryData, DeleteGitRepositoryResponse, DeleteGlobalServiceData, DeleteGlobalServiceResponse, DeleteQueuedPromptData, DeleteQueuedPromptResponse, DeleteScmConnectionData, DeleteScmConnectionResponse, DeleteServiceData, DeleteServiceResponse, DeleteStackData, DeleteStackResponse, GetAgentRunData, GetAgentRunResponse, GetAgentRuntimeData, GetAgentRuntimeResponse, GetAgentSessionData, GetAgentSessionResponse, GetCatalogData, GetCatalogResponse, GetClusterData, GetClusterResponse, GetClusterUpgradeData, GetClusterUpgradeResponse, GetDevboxData, GetDevboxInstanceData, GetDevboxInstanceResponse, GetDevboxResponse, GetDevboxSnapshotData, GetDevboxSnapshotResponse, GetDevboxThreadData, GetDevboxThreadResponse, GetGitRepositoryByUrlData, GetGitRepositoryByUrlResponse, GetGitRepositoryData, GetGitRepositoryResponse, GetGlobalServiceData, GetGlobalServiceResponse, GetHelmRepositoryByUrlData, GetHelmRepositoryByUrlResponse, GetHelmRepositoryData, GetHelmRepositoryResponse, GetPipelineByNameData, GetPipelineByNameResponse, GetPipelineData, GetPipelineResponse, GetPrAutomationByNameData, GetPrAutomationByNameResponse, GetPrAutomationData, GetPrAutomationResponse, GetProjectData, GetProjectResponse, GetPullRequestData, GetPullRequestResponse, GetScmConnectionData, GetScmConnectionResponse, GetSentinelByNameData, GetSentinelByNameResponse, GetSentinelData, GetSentinelResponse, GetSentinelRunData, GetSentinelRunResponse, GetServiceAccountByEmailData, GetServiceAccountByEmailResponse, GetServiceAccountData, GetServiceAccountResponse, GetServiceData, GetServiceResponse, GetStackData, GetStackResponse, GetWorkbenchByNameData, GetWorkbenchByNameResponse, GetWorkbenchData, GetWorkbenchJobData, GetWorkbenchJobResponse, GetWorkbenchResponse, InvokePrAutomationData, InvokePrAutomationResponse, KeepDevboxInstanceAwakeData, KeepDevboxInstanceAwakeResponse, ListAgentRunsData, ListAgentRunsResponse, ListAgentRuntimesData, ListAgentRuntimesResponse, ListAgentSessionsData, ListAgentSessionsResponse, ListCatalogsData, ListCatalogsResponse, ListClustersData, ListClustersResponse, ListDevboxesData, ListDevboxesResponse, ListDevboxInstancesData, ListDevboxInstancesResponse, ListDevboxSnapshotsData, ListDevboxSnapshotsResponse, ListDevboxThreadsData, ListDevboxThreadsResponse, ListGitRepositoriesData, ListGitRepositoriesResponse, ListGlobalServicesData, ListGlobalServicesResponse, ListHelmRepositoriesData, ListHelmRepositoriesResponse, ListPipelinesData, ListPipelinesResponse, ListPrAutomationsData, ListPrAutomationsForCatalogData, ListPrAutomationsForCatalogResponse, ListPrAutomationsResponse, ListProjectsData, ListProjectsResponse, ListPullRequestsData, ListPullRequestsResponse, ListScmConnectionsData, ListScmConnectionsResponse, ListSentinelRunsData, ListSentinelRunsResponse, ListSentinelsData, ListSentinelsResponse, ListServiceAccountsData, ListServiceAccountsResponse, ListServicesData, ListServicesResponse, ListStacksData, ListStacksResponse, ListWorkbenchesData, ListWorkbenchesResponse, ListWorkbenchJobsData, ListWorkbenchJobsResponse, MeData, MeResponse, PromptDevboxThreadData, PromptDevboxThreadResponse, RestoreDevboxSnapshotData, RestoreDevboxSnapshotResponse, RestoreStackData, RestoreStackResponse, ResumeDevboxInstanceData, ResumeDevboxInstanceResponse, ResyncStackData, ResyncStackResponse, SuspendDevboxInstanceData, SuspendDevboxInstanceResponse, SyncGlobalServiceData, SyncGlobalServiceResponse, TriggerPipelineData, TriggerPipelineResponse, TriggerSentinelData, TriggerSentinelResponse, TriggerStackRunData, TriggerStackRunResponse, UpdateCatalogData, UpdateCatalogResponse, UpdateClusterData, UpdateClusterResponse, UpdateGitRepositoryData, UpdateGitRepositoryResponse, UpdateGlobalServiceData, UpdateGlobalServiceResponse, UpdateScmConnectionData, UpdateScmConnectionResponse, UpdateServiceData, UpdateServiceResponse, UpdateStackData, UpdateStackResponse, UpsertCatalogData, UpsertCatalogResponse, UpsertHelmRepositoryData, UpsertHelmRepositoryResponse } from '../types.gen.js';
 
 export type QueryKey<TOptions extends Options> = [
     Pick<TOptions, 'baseURL' | 'body' | 'headers' | 'path' | 'query'> & {
@@ -40,11 +40,11 @@ const createQueryKey = <TOptions extends Options>(id: string, options?: TOptions
     return [params];
 };
 
-export const listAgentRunsQueryKey = (options?: Options<ListAgentRunsData>) => createQueryKey('listAgentRuns', options);
+export const listDevboxesQueryKey = (options?: Options<ListDevboxesData>) => createQueryKey('listDevboxes', options);
 
-export const listAgentRunsOptions = (options?: Options<ListAgentRunsData>) => queryOptions<ListAgentRunsResponse, AxiosError<DefaultError>, ListAgentRunsResponse, ReturnType<typeof listAgentRunsQueryKey>>({
+export const listDevboxesOptions = (options?: Options<ListDevboxesData>) => queryOptions<ListDevboxesResponse, AxiosError<DefaultError>, ListDevboxesResponse, ReturnType<typeof listDevboxesQueryKey>>({
     queryFn: async ({ queryKey, signal }) => {
-        const { data } = await listAgentRuns({
+        const { data } = await listDevboxes({
             ...options,
             ...queryKey[0],
             signal,
@@ -52,7 +52,7 @@ export const listAgentRunsOptions = (options?: Options<ListAgentRunsData>) => qu
         });
         return data;
     },
-    queryKey: listAgentRunsQueryKey(options)
+    queryKey: listDevboxesQueryKey(options)
 });
 
 const createInfiniteParams = <K extends Pick<QueryKey<Options>[0], 'body' | 'headers' | 'path' | 'query'>>(queryKey: QueryKey<Options>, page: K) => {
@@ -83,6 +83,260 @@ const createInfiniteParams = <K extends Pick<QueryKey<Options>[0], 'body' | 'hea
     }
     return params as unknown as typeof page;
 };
+
+export const listDevboxesInfiniteQueryKey = (options?: Options<ListDevboxesData>): QueryKey<Options<ListDevboxesData>> => createQueryKey('listDevboxes', options, true);
+
+export const listDevboxesInfiniteOptions = (options?: Options<ListDevboxesData>) => infiniteQueryOptions<ListDevboxesResponse, AxiosError<DefaultError>, InfiniteData<ListDevboxesResponse>, QueryKey<Options<ListDevboxesData>>, number | Pick<QueryKey<Options<ListDevboxesData>>[0], 'body' | 'headers' | 'path' | 'query'>>(
+// @ts-ignore
+{
+    queryFn: async ({ pageParam, queryKey, signal }) => {
+        // @ts-ignore
+        const page: Pick<QueryKey<Options<ListDevboxesData>>[0], 'body' | 'headers' | 'path' | 'query'> = typeof pageParam === 'object' ? pageParam : {
+            query: {
+                page: pageParam
+            }
+        };
+        const params = createInfiniteParams(queryKey, page);
+        const { data } = await listDevboxes({
+            ...options,
+            ...params,
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: listDevboxesInfiniteQueryKey(options)
+});
+
+export const getDevboxInstanceQueryKey = (options: Options<GetDevboxInstanceData>) => createQueryKey('getDevboxInstance', options);
+
+export const getDevboxInstanceOptions = (options: Options<GetDevboxInstanceData>) => queryOptions<GetDevboxInstanceResponse, AxiosError<DefaultError>, GetDevboxInstanceResponse, ReturnType<typeof getDevboxInstanceQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await getDevboxInstance({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: getDevboxInstanceQueryKey(options)
+});
+
+export const cancelDevboxInstanceMutation = (options?: Partial<Options<CancelDevboxInstanceData>>): UseMutationOptions<CancelDevboxInstanceResponse, AxiosError<DefaultError>, Options<CancelDevboxInstanceData>> => {
+    const mutationOptions: UseMutationOptions<CancelDevboxInstanceResponse, AxiosError<DefaultError>, Options<CancelDevboxInstanceData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await cancelDevboxInstance({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const cancelDevboxKeepAwakeMutation = (options?: Partial<Options<CancelDevboxKeepAwakeData>>): UseMutationOptions<CancelDevboxKeepAwakeResponse, AxiosError<DefaultError>, Options<CancelDevboxKeepAwakeData>> => {
+    const mutationOptions: UseMutationOptions<CancelDevboxKeepAwakeResponse, AxiosError<DefaultError>, Options<CancelDevboxKeepAwakeData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await cancelDevboxKeepAwake({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const keepDevboxInstanceAwakeMutation = (options?: Partial<Options<KeepDevboxInstanceAwakeData>>): UseMutationOptions<KeepDevboxInstanceAwakeResponse, AxiosError<DefaultError>, Options<KeepDevboxInstanceAwakeData>> => {
+    const mutationOptions: UseMutationOptions<KeepDevboxInstanceAwakeResponse, AxiosError<DefaultError>, Options<KeepDevboxInstanceAwakeData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await keepDevboxInstanceAwake({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const resumeDevboxInstanceMutation = (options?: Partial<Options<ResumeDevboxInstanceData>>): UseMutationOptions<ResumeDevboxInstanceResponse, AxiosError<DefaultError>, Options<ResumeDevboxInstanceData>> => {
+    const mutationOptions: UseMutationOptions<ResumeDevboxInstanceResponse, AxiosError<DefaultError>, Options<ResumeDevboxInstanceData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await resumeDevboxInstance({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const createDevboxSnapshotMutation = (options?: Partial<Options<CreateDevboxSnapshotData>>): UseMutationOptions<CreateDevboxSnapshotResponse, AxiosError<DefaultError>, Options<CreateDevboxSnapshotData>> => {
+    const mutationOptions: UseMutationOptions<CreateDevboxSnapshotResponse, AxiosError<DefaultError>, Options<CreateDevboxSnapshotData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await createDevboxSnapshot({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const suspendDevboxInstanceMutation = (options?: Partial<Options<SuspendDevboxInstanceData>>): UseMutationOptions<SuspendDevboxInstanceResponse, AxiosError<DefaultError>, Options<SuspendDevboxInstanceData>> => {
+    const mutationOptions: UseMutationOptions<SuspendDevboxInstanceResponse, AxiosError<DefaultError>, Options<SuspendDevboxInstanceData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await suspendDevboxInstance({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const listDevboxThreadsQueryKey = (options: Options<ListDevboxThreadsData>) => createQueryKey('listDevboxThreads', options);
+
+export const listDevboxThreadsOptions = (options: Options<ListDevboxThreadsData>) => queryOptions<ListDevboxThreadsResponse, AxiosError<DefaultError>, ListDevboxThreadsResponse, ReturnType<typeof listDevboxThreadsQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await listDevboxThreads({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: listDevboxThreadsQueryKey(options)
+});
+
+export const createDevboxThreadMutation = (options?: Partial<Options<CreateDevboxThreadData>>): UseMutationOptions<CreateDevboxThreadResponse, AxiosError<DefaultError>, Options<CreateDevboxThreadData>> => {
+    const mutationOptions: UseMutationOptions<CreateDevboxThreadResponse, AxiosError<DefaultError>, Options<CreateDevboxThreadData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await createDevboxThread({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const deleteDevboxSnapshotMutation = (options?: Partial<Options<DeleteDevboxSnapshotData>>): UseMutationOptions<DeleteDevboxSnapshotResponse, AxiosError<DefaultError>, Options<DeleteDevboxSnapshotData>> => {
+    const mutationOptions: UseMutationOptions<DeleteDevboxSnapshotResponse, AxiosError<DefaultError>, Options<DeleteDevboxSnapshotData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await deleteDevboxSnapshot({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const getDevboxSnapshotQueryKey = (options: Options<GetDevboxSnapshotData>) => createQueryKey('getDevboxSnapshot', options);
+
+export const getDevboxSnapshotOptions = (options: Options<GetDevboxSnapshotData>) => queryOptions<GetDevboxSnapshotResponse, AxiosError<DefaultError>, GetDevboxSnapshotResponse, ReturnType<typeof getDevboxSnapshotQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await getDevboxSnapshot({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: getDevboxSnapshotQueryKey(options)
+});
+
+export const restoreDevboxSnapshotMutation = (options?: Partial<Options<RestoreDevboxSnapshotData>>): UseMutationOptions<RestoreDevboxSnapshotResponse, AxiosError<DefaultError>, Options<RestoreDevboxSnapshotData>> => {
+    const mutationOptions: UseMutationOptions<RestoreDevboxSnapshotResponse, AxiosError<DefaultError>, Options<RestoreDevboxSnapshotData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await restoreDevboxSnapshot({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const getDevboxThreadQueryKey = (options: Options<GetDevboxThreadData>) => createQueryKey('getDevboxThread', options);
+
+export const getDevboxThreadOptions = (options: Options<GetDevboxThreadData>) => queryOptions<GetDevboxThreadResponse, AxiosError<DefaultError>, GetDevboxThreadResponse, ReturnType<typeof getDevboxThreadQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await getDevboxThread({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: getDevboxThreadQueryKey(options)
+});
+
+export const promptDevboxThreadMutation = (options?: Partial<Options<PromptDevboxThreadData>>): UseMutationOptions<PromptDevboxThreadResponse, AxiosError<DefaultError>, Options<PromptDevboxThreadData>> => {
+    const mutationOptions: UseMutationOptions<PromptDevboxThreadResponse, AxiosError<DefaultError>, Options<PromptDevboxThreadData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await promptDevboxThread({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const getDevboxQueryKey = (options: Options<GetDevboxData>) => createQueryKey('getDevbox', options);
+
+export const getDevboxOptions = (options: Options<GetDevboxData>) => queryOptions<GetDevboxResponse, AxiosError<DefaultError>, GetDevboxResponse, ReturnType<typeof getDevboxQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await getDevbox({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: getDevboxQueryKey(options)
+});
+
+export const listAgentRunsQueryKey = (options?: Options<ListAgentRunsData>) => createQueryKey('listAgentRuns', options);
+
+export const listAgentRunsOptions = (options?: Options<ListAgentRunsData>) => queryOptions<ListAgentRunsResponse, AxiosError<DefaultError>, ListAgentRunsResponse, ReturnType<typeof listAgentRunsQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await listAgentRuns({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: listAgentRunsQueryKey(options)
+});
 
 export const listAgentRunsInfiniteQueryKey = (options?: Options<ListAgentRunsData>): QueryKey<Options<ListAgentRunsData>> => createQueryKey('listAgentRuns', options, true);
 
@@ -506,6 +760,98 @@ export const getWorkbenchOptions = (options: Options<GetWorkbenchData>) => query
         return data;
     },
     queryKey: getWorkbenchQueryKey(options)
+});
+
+export const listDevboxInstancesQueryKey = (options: Options<ListDevboxInstancesData>) => createQueryKey('listDevboxInstances', options);
+
+export const listDevboxInstancesOptions = (options: Options<ListDevboxInstancesData>) => queryOptions<ListDevboxInstancesResponse, AxiosError<DefaultError>, ListDevboxInstancesResponse, ReturnType<typeof listDevboxInstancesQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await listDevboxInstances({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: listDevboxInstancesQueryKey(options)
+});
+
+export const listDevboxInstancesInfiniteQueryKey = (options: Options<ListDevboxInstancesData>): QueryKey<Options<ListDevboxInstancesData>> => createQueryKey('listDevboxInstances', options, true);
+
+export const listDevboxInstancesInfiniteOptions = (options: Options<ListDevboxInstancesData>) => infiniteQueryOptions<ListDevboxInstancesResponse, AxiosError<DefaultError>, InfiniteData<ListDevboxInstancesResponse>, QueryKey<Options<ListDevboxInstancesData>>, number | Pick<QueryKey<Options<ListDevboxInstancesData>>[0], 'body' | 'headers' | 'path' | 'query'>>(
+// @ts-ignore
+{
+    queryFn: async ({ pageParam, queryKey, signal }) => {
+        // @ts-ignore
+        const page: Pick<QueryKey<Options<ListDevboxInstancesData>>[0], 'body' | 'headers' | 'path' | 'query'> = typeof pageParam === 'object' ? pageParam : {
+            query: {
+                page: pageParam
+            }
+        };
+        const params = createInfiniteParams(queryKey, page);
+        const { data } = await listDevboxInstances({
+            ...options,
+            ...params,
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: listDevboxInstancesInfiniteQueryKey(options)
+});
+
+export const createDevboxInstanceMutation = (options?: Partial<Options<CreateDevboxInstanceData>>): UseMutationOptions<CreateDevboxInstanceResponse, AxiosError<DefaultError>, Options<CreateDevboxInstanceData>> => {
+    const mutationOptions: UseMutationOptions<CreateDevboxInstanceResponse, AxiosError<DefaultError>, Options<CreateDevboxInstanceData>> = {
+        mutationFn: async (fnOptions) => {
+            const { data } = await createDevboxInstance({
+                ...options,
+                ...fnOptions,
+                throwOnError: true
+            });
+            return data;
+        }
+    };
+    return mutationOptions;
+};
+
+export const listDevboxSnapshotsQueryKey = (options: Options<ListDevboxSnapshotsData>) => createQueryKey('listDevboxSnapshots', options);
+
+export const listDevboxSnapshotsOptions = (options: Options<ListDevboxSnapshotsData>) => queryOptions<ListDevboxSnapshotsResponse, AxiosError<DefaultError>, ListDevboxSnapshotsResponse, ReturnType<typeof listDevboxSnapshotsQueryKey>>({
+    queryFn: async ({ queryKey, signal }) => {
+        const { data } = await listDevboxSnapshots({
+            ...options,
+            ...queryKey[0],
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: listDevboxSnapshotsQueryKey(options)
+});
+
+export const listDevboxSnapshotsInfiniteQueryKey = (options: Options<ListDevboxSnapshotsData>): QueryKey<Options<ListDevboxSnapshotsData>> => createQueryKey('listDevboxSnapshots', options, true);
+
+export const listDevboxSnapshotsInfiniteOptions = (options: Options<ListDevboxSnapshotsData>) => infiniteQueryOptions<ListDevboxSnapshotsResponse, AxiosError<DefaultError>, InfiniteData<ListDevboxSnapshotsResponse>, QueryKey<Options<ListDevboxSnapshotsData>>, number | Pick<QueryKey<Options<ListDevboxSnapshotsData>>[0], 'body' | 'headers' | 'path' | 'query'>>(
+// @ts-ignore
+{
+    queryFn: async ({ pageParam, queryKey, signal }) => {
+        // @ts-ignore
+        const page: Pick<QueryKey<Options<ListDevboxSnapshotsData>>[0], 'body' | 'headers' | 'path' | 'query'> = typeof pageParam === 'object' ? pageParam : {
+            query: {
+                page: pageParam
+            }
+        };
+        const params = createInfiniteParams(queryKey, page);
+        const { data } = await listDevboxSnapshots({
+            ...options,
+            ...params,
+            signal,
+            throwOnError: true
+        });
+        return data;
+    },
+    queryKey: listDevboxSnapshotsInfiniteQueryKey(options)
 });
 
 export const listWorkbenchJobsQueryKey = (options: Options<ListWorkbenchJobsData>) => createQueryKey('listWorkbenchJobs', options);
