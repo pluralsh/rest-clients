@@ -2,7 +2,7 @@
 
 import { client } from './client.gen.js';
 import type { Client, Options as Options2, TDataShape } from './client/index.js';
-import type { CreateAgentRunData, CreateAgentRunResponses, CreateAgentSessionData, CreateAgentSessionResponses, CreateClusterData, CreateClusterResponses, CreateClusterUpgradeData, CreateClusterUpgradeResponses, CreateGitRepositoryData, CreateGitRepositoryResponses, CreateGlobalServiceData, CreateGlobalServiceResponses, CreateQueuedPromptData, CreateQueuedPromptResponses, CreateScmConnectionData, CreateScmConnectionResponses, CreateServiceAccountAccessTokenData, CreateServiceAccountAccessTokenResponses, CreateServiceData, CreateServiceResponses, CreateStackData, CreateStackResponses, CreateWorkbenchJobData, CreateWorkbenchJobResponses, DeleteCatalogData, DeleteCatalogResponses, DeleteClusterData, DeleteClusterResponses, DeleteGitRepositoryData, DeleteGitRepositoryResponses, DeleteGlobalServiceData, DeleteGlobalServiceResponses, DeleteQueuedPromptData, DeleteQueuedPromptResponses, DeleteScmConnectionData, DeleteScmConnectionResponses, DeleteServiceData, DeleteServiceResponses, DeleteStackData, DeleteStackResponses, GetAgentRunData, GetAgentRunResponses, GetAgentRuntimeData, GetAgentRuntimeResponses, GetAgentSessionData, GetAgentSessionResponses, GetCatalogData, GetCatalogResponses, GetClusterData, GetClusterResponses, GetClusterUpgradeData, GetClusterUpgradeResponses, GetGitRepositoryByUrlData, GetGitRepositoryByUrlResponses, GetGitRepositoryData, GetGitRepositoryResponses, GetGlobalServiceData, GetGlobalServiceResponses, GetHelmRepositoryByUrlData, GetHelmRepositoryByUrlResponses, GetHelmRepositoryData, GetHelmRepositoryResponses, GetPipelineByNameData, GetPipelineByNameResponses, GetPipelineData, GetPipelineResponses, GetPrAutomationByNameData, GetPrAutomationByNameResponses, GetPrAutomationData, GetPrAutomationResponses, GetProjectData, GetProjectResponses, GetPullRequestData, GetPullRequestResponses, GetScmConnectionData, GetScmConnectionResponses, GetSentinelByNameData, GetSentinelByNameResponses, GetSentinelData, GetSentinelResponses, GetSentinelRunData, GetSentinelRunResponses, GetServiceAccountByEmailData, GetServiceAccountByEmailResponses, GetServiceAccountData, GetServiceAccountResponses, GetServiceData, GetServiceResponses, GetStackData, GetStackResponses, GetWorkbenchByNameData, GetWorkbenchByNameResponses, GetWorkbenchData, GetWorkbenchJobData, GetWorkbenchJobResponses, GetWorkbenchResponses, InvokePrAutomationData, InvokePrAutomationResponses, ListAgentRunsData, ListAgentRunsResponses, ListAgentRuntimesData, ListAgentRuntimesResponses, ListAgentSessionsData, ListAgentSessionsResponses, ListCatalogsData, ListCatalogsResponses, ListClustersData, ListClustersResponses, ListGitRepositoriesData, ListGitRepositoriesResponses, ListGlobalServicesData, ListGlobalServicesResponses, ListHelmRepositoriesData, ListHelmRepositoriesResponses, ListPipelinesData, ListPipelinesResponses, ListPrAutomationsData, ListPrAutomationsForCatalogData, ListPrAutomationsForCatalogResponses, ListPrAutomationsResponses, ListProjectsData, ListProjectsResponses, ListPullRequestsData, ListPullRequestsResponses, ListScmConnectionsData, ListScmConnectionsResponses, ListSentinelRunsData, ListSentinelRunsResponses, ListSentinelsData, ListSentinelsResponses, ListServiceAccountsData, ListServiceAccountsResponses, ListServicesData, ListServicesResponses, ListStacksData, ListStacksResponses, ListWorkbenchesData, ListWorkbenchesResponses, ListWorkbenchJobsData, ListWorkbenchJobsResponses, MeData, MeResponses, RestoreStackData, RestoreStackResponses, ResyncStackData, ResyncStackResponses, SyncGlobalServiceData, SyncGlobalServiceResponses, TriggerPipelineData, TriggerPipelineResponses, TriggerSentinelData, TriggerSentinelResponses, TriggerStackRunData, TriggerStackRunResponses, UpdateCatalogData, UpdateCatalogResponses, UpdateClusterData, UpdateClusterResponses, UpdateGitRepositoryData, UpdateGitRepositoryResponses, UpdateGlobalServiceData, UpdateGlobalServiceResponses, UpdateScmConnectionData, UpdateScmConnectionResponses, UpdateServiceData, UpdateServiceResponses, UpdateStackData, UpdateStackResponses, UpsertCatalogData, UpsertCatalogResponses, UpsertHelmRepositoryData, UpsertHelmRepositoryResponses } from './types.gen.js';
+import type { CancelDevboxInstanceData, CancelDevboxInstanceResponses, CancelDevboxKeepAwakeData, CancelDevboxKeepAwakeResponses, CreateAgentRunData, CreateAgentRunResponses, CreateAgentSessionData, CreateAgentSessionResponses, CreateClusterData, CreateClusterResponses, CreateClusterUpgradeData, CreateClusterUpgradeResponses, CreateDevboxInstanceData, CreateDevboxInstanceResponses, CreateDevboxSnapshotData, CreateDevboxSnapshotResponses, CreateDevboxThreadData, CreateDevboxThreadResponses, CreateGitRepositoryData, CreateGitRepositoryResponses, CreateGlobalServiceData, CreateGlobalServiceResponses, CreateQueuedPromptData, CreateQueuedPromptResponses, CreateScmConnectionData, CreateScmConnectionResponses, CreateServiceAccountAccessTokenData, CreateServiceAccountAccessTokenResponses, CreateServiceData, CreateServiceResponses, CreateStackData, CreateStackResponses, CreateWorkbenchJobData, CreateWorkbenchJobResponses, DeleteCatalogData, DeleteCatalogResponses, DeleteClusterData, DeleteClusterResponses, DeleteDevboxSnapshotData, DeleteDevboxSnapshotResponses, DeleteGitRepositoryData, DeleteGitRepositoryResponses, DeleteGlobalServiceData, DeleteGlobalServiceResponses, DeleteQueuedPromptData, DeleteQueuedPromptResponses, DeleteScmConnectionData, DeleteScmConnectionResponses, DeleteServiceData, DeleteServiceResponses, DeleteStackData, DeleteStackResponses, GetAgentRunData, GetAgentRunResponses, GetAgentRuntimeData, GetAgentRuntimeResponses, GetAgentSessionData, GetAgentSessionResponses, GetCatalogData, GetCatalogResponses, GetClusterData, GetClusterResponses, GetClusterUpgradeData, GetClusterUpgradeResponses, GetDevboxData, GetDevboxInstanceData, GetDevboxInstanceResponses, GetDevboxResponses, GetDevboxSnapshotData, GetDevboxSnapshotResponses, GetDevboxThreadData, GetDevboxThreadResponses, GetGitRepositoryByUrlData, GetGitRepositoryByUrlResponses, GetGitRepositoryData, GetGitRepositoryResponses, GetGlobalServiceData, GetGlobalServiceResponses, GetHelmRepositoryByUrlData, GetHelmRepositoryByUrlResponses, GetHelmRepositoryData, GetHelmRepositoryResponses, GetPipelineByNameData, GetPipelineByNameResponses, GetPipelineData, GetPipelineResponses, GetPrAutomationByNameData, GetPrAutomationByNameResponses, GetPrAutomationData, GetPrAutomationResponses, GetProjectData, GetProjectResponses, GetPullRequestData, GetPullRequestResponses, GetScmConnectionData, GetScmConnectionResponses, GetSentinelByNameData, GetSentinelByNameResponses, GetSentinelData, GetSentinelResponses, GetSentinelRunData, GetSentinelRunResponses, GetServiceAccountByEmailData, GetServiceAccountByEmailResponses, GetServiceAccountData, GetServiceAccountResponses, GetServiceData, GetServiceResponses, GetStackData, GetStackResponses, GetWorkbenchByNameData, GetWorkbenchByNameResponses, GetWorkbenchData, GetWorkbenchJobData, GetWorkbenchJobResponses, GetWorkbenchResponses, InvokePrAutomationData, InvokePrAutomationResponses, KeepDevboxInstanceAwakeData, KeepDevboxInstanceAwakeResponses, ListAgentRunsData, ListAgentRunsResponses, ListAgentRuntimesData, ListAgentRuntimesResponses, ListAgentSessionsData, ListAgentSessionsResponses, ListCatalogsData, ListCatalogsResponses, ListClustersData, ListClustersResponses, ListDevboxesData, ListDevboxesResponses, ListDevboxInstancesData, ListDevboxInstancesResponses, ListDevboxSnapshotsData, ListDevboxSnapshotsResponses, ListDevboxThreadsData, ListDevboxThreadsResponses, ListGitRepositoriesData, ListGitRepositoriesResponses, ListGlobalServicesData, ListGlobalServicesResponses, ListHelmRepositoriesData, ListHelmRepositoriesResponses, ListPipelinesData, ListPipelinesResponses, ListPrAutomationsData, ListPrAutomationsForCatalogData, ListPrAutomationsForCatalogResponses, ListPrAutomationsResponses, ListProjectsData, ListProjectsResponses, ListPullRequestsData, ListPullRequestsResponses, ListScmConnectionsData, ListScmConnectionsResponses, ListSentinelRunsData, ListSentinelRunsResponses, ListSentinelsData, ListSentinelsResponses, ListServiceAccountsData, ListServiceAccountsResponses, ListServicesData, ListServicesResponses, ListStacksData, ListStacksResponses, ListWorkbenchesData, ListWorkbenchesResponses, ListWorkbenchJobsData, ListWorkbenchJobsResponses, MeData, MeResponses, PromptDevboxThreadData, PromptDevboxThreadResponses, RestoreDevboxSnapshotData, RestoreDevboxSnapshotResponses, RestoreStackData, RestoreStackResponses, ResumeDevboxInstanceData, ResumeDevboxInstanceResponses, ResyncStackData, ResyncStackResponses, SuspendDevboxInstanceData, SuspendDevboxInstanceResponses, SyncGlobalServiceData, SyncGlobalServiceResponses, TriggerPipelineData, TriggerPipelineResponses, TriggerSentinelData, TriggerSentinelResponses, TriggerStackRunData, TriggerStackRunResponses, UpdateCatalogData, UpdateCatalogResponses, UpdateClusterData, UpdateClusterResponses, UpdateGitRepositoryData, UpdateGitRepositoryResponses, UpdateGlobalServiceData, UpdateGlobalServiceResponses, UpdateScmConnectionData, UpdateScmConnectionResponses, UpdateServiceData, UpdateServiceResponses, UpdateStackData, UpdateStackResponses, UpsertCatalogData, UpsertCatalogResponses, UpsertHelmRepositoryData, UpsertHelmRepositoryResponses } from './types.gen.js';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean> = Options2<TData, ThrowOnError> & {
     /**
@@ -17,6 +17,122 @@ export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends 
      */
     meta?: Record<string, unknown>;
 };
+
+export const listDevboxes = <ThrowOnError extends boolean = false>(options?: Options<ListDevboxesData, ThrowOnError>) => (options?.client ?? client).get<ListDevboxesResponses, unknown, ThrowOnError>({
+    responseType: 'json',
+    url: '/v1/api/ai/devboxes',
+    ...options
+});
+
+export const getDevboxInstance = <ThrowOnError extends boolean = false>(options: Options<GetDevboxInstanceData, ThrowOnError>) => (options.client ?? client).get<GetDevboxInstanceResponses, unknown, ThrowOnError>({
+    responseType: 'json',
+    url: '/v1/api/ai/devboxes/instances/{id}',
+    ...options
+});
+
+export const cancelDevboxInstance = <ThrowOnError extends boolean = false>(options: Options<CancelDevboxInstanceData, ThrowOnError>) => (options.client ?? client).post<CancelDevboxInstanceResponses, unknown, ThrowOnError>({
+    responseType: 'json',
+    url: '/v1/api/ai/devboxes/instances/{id}/cancel',
+    ...options
+});
+
+export const cancelDevboxKeepAwake = <ThrowOnError extends boolean = false>(options: Options<CancelDevboxKeepAwakeData, ThrowOnError>) => (options.client ?? client).delete<CancelDevboxKeepAwakeResponses, unknown, ThrowOnError>({
+    responseType: 'json',
+    url: '/v1/api/ai/devboxes/instances/{id}/keepawake',
+    ...options
+});
+
+export const keepDevboxInstanceAwake = <ThrowOnError extends boolean = false>(options: Options<KeepDevboxInstanceAwakeData, ThrowOnError>) => (options.client ?? client).post<KeepDevboxInstanceAwakeResponses, unknown, ThrowOnError>({
+    responseType: 'json',
+    url: '/v1/api/ai/devboxes/instances/{id}/keepawake',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+export const resumeDevboxInstance = <ThrowOnError extends boolean = false>(options: Options<ResumeDevboxInstanceData, ThrowOnError>) => (options.client ?? client).post<ResumeDevboxInstanceResponses, unknown, ThrowOnError>({
+    responseType: 'json',
+    url: '/v1/api/ai/devboxes/instances/{id}/resume',
+    ...options
+});
+
+export const createDevboxSnapshot = <ThrowOnError extends boolean = false>(options: Options<CreateDevboxSnapshotData, ThrowOnError>) => (options.client ?? client).post<CreateDevboxSnapshotResponses, unknown, ThrowOnError>({
+    responseType: 'json',
+    url: '/v1/api/ai/devboxes/instances/{id}/snapshots',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+export const suspendDevboxInstance = <ThrowOnError extends boolean = false>(options: Options<SuspendDevboxInstanceData, ThrowOnError>) => (options.client ?? client).post<SuspendDevboxInstanceResponses, unknown, ThrowOnError>({
+    responseType: 'json',
+    url: '/v1/api/ai/devboxes/instances/{id}/suspend',
+    ...options
+});
+
+export const listDevboxThreads = <ThrowOnError extends boolean = false>(options: Options<ListDevboxThreadsData, ThrowOnError>) => (options.client ?? client).get<ListDevboxThreadsResponses, unknown, ThrowOnError>({
+    responseType: 'json',
+    url: '/v1/api/ai/devboxes/instances/{id}/threads',
+    ...options
+});
+
+export const createDevboxThread = <ThrowOnError extends boolean = false>(options: Options<CreateDevboxThreadData, ThrowOnError>) => (options.client ?? client).post<CreateDevboxThreadResponses, unknown, ThrowOnError>({
+    responseType: 'json',
+    url: '/v1/api/ai/devboxes/instances/{id}/threads',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+export const deleteDevboxSnapshot = <ThrowOnError extends boolean = false>(options: Options<DeleteDevboxSnapshotData, ThrowOnError>) => (options.client ?? client).delete<DeleteDevboxSnapshotResponses, unknown, ThrowOnError>({
+    responseType: 'json',
+    url: '/v1/api/ai/devboxes/snapshots/{id}',
+    ...options
+});
+
+export const getDevboxSnapshot = <ThrowOnError extends boolean = false>(options: Options<GetDevboxSnapshotData, ThrowOnError>) => (options.client ?? client).get<GetDevboxSnapshotResponses, unknown, ThrowOnError>({
+    responseType: 'json',
+    url: '/v1/api/ai/devboxes/snapshots/{id}',
+    ...options
+});
+
+export const restoreDevboxSnapshot = <ThrowOnError extends boolean = false>(options: Options<RestoreDevboxSnapshotData, ThrowOnError>) => (options.client ?? client).post<RestoreDevboxSnapshotResponses, unknown, ThrowOnError>({
+    responseType: 'json',
+    url: '/v1/api/ai/devboxes/snapshots/{id}/restore',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+export const getDevboxThread = <ThrowOnError extends boolean = false>(options: Options<GetDevboxThreadData, ThrowOnError>) => (options.client ?? client).get<GetDevboxThreadResponses, unknown, ThrowOnError>({
+    responseType: 'json',
+    url: '/v1/api/ai/devboxes/threads/{id}',
+    ...options
+});
+
+export const promptDevboxThread = <ThrowOnError extends boolean = false>(options: Options<PromptDevboxThreadData, ThrowOnError>) => (options.client ?? client).post<PromptDevboxThreadResponses, unknown, ThrowOnError>({
+    responseType: 'json',
+    url: '/v1/api/ai/devboxes/threads/{id}/prompts',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+export const getDevbox = <ThrowOnError extends boolean = false>(options: Options<GetDevboxData, ThrowOnError>) => (options.client ?? client).get<GetDevboxResponses, unknown, ThrowOnError>({
+    responseType: 'json',
+    url: '/v1/api/ai/devboxes/{id}',
+    ...options
+});
 
 export const listAgentRuns = <ThrowOnError extends boolean = false>(options?: Options<ListAgentRunsData, ThrowOnError>) => (options?.client ?? client).get<ListAgentRunsResponses, unknown, ThrowOnError>({
     responseType: 'json',
@@ -151,6 +267,28 @@ export const deleteQueuedPrompt = <ThrowOnError extends boolean = false>(options
 export const getWorkbench = <ThrowOnError extends boolean = false>(options: Options<GetWorkbenchData, ThrowOnError>) => (options.client ?? client).get<GetWorkbenchResponses, unknown, ThrowOnError>({
     responseType: 'json',
     url: '/v1/api/ai/workbenches/{id}',
+    ...options
+});
+
+export const listDevboxInstances = <ThrowOnError extends boolean = false>(options: Options<ListDevboxInstancesData, ThrowOnError>) => (options.client ?? client).get<ListDevboxInstancesResponses, unknown, ThrowOnError>({
+    responseType: 'json',
+    url: '/v1/api/ai/workbenches/{id}/devboxes/instances',
+    ...options
+});
+
+export const createDevboxInstance = <ThrowOnError extends boolean = false>(options: Options<CreateDevboxInstanceData, ThrowOnError>) => (options.client ?? client).post<CreateDevboxInstanceResponses, unknown, ThrowOnError>({
+    responseType: 'json',
+    url: '/v1/api/ai/workbenches/{id}/devboxes/instances',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+export const listDevboxSnapshots = <ThrowOnError extends boolean = false>(options: Options<ListDevboxSnapshotsData, ThrowOnError>) => (options.client ?? client).get<ListDevboxSnapshotsResponses, unknown, ThrowOnError>({
+    responseType: 'json',
+    url: '/v1/api/ai/workbenches/{id}/devboxes/snapshots',
     ...options
 });
 

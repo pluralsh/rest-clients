@@ -10,6 +10,7 @@ from typing_extensions import Self
 
 from ..models.agent_run_language import AgentRunLanguage
 from ..models.agent_run_mode import AgentRunMode
+from ..models.agent_run_runner_type import AgentRunRunnerType
 from ..models.agent_run_status import AgentRunStatus
 from ..types import UNSET, Unset
 
@@ -24,6 +25,8 @@ class AgentRun:
         approval (bool | Unset): Whether this agent run requires approval before continuing
         approved_at (datetime.datetime | Unset): When this agent run was approved
         branch (str | Unset): The git branch the agent is operating on (uses default branch if not set)
+        devbox_instance_id (str | Unset): Instance allocated to a devbox-backed run
+        devbox_instance_session_id (str | Unset): Console thread created for a devbox-backed run
         error (str | Unset): Error message if the agent run failed
         flow_id (str | Unset): ID of the flow this agent run is associated with, if any
         followup (bool | Unset): Whether this agent run is a follow-up to a pull request
@@ -37,6 +40,7 @@ class AgentRun:
             modifications)
         prompt (str | Unset): The prompt given to the AI agent to process
         repository (str | Unset): The git repository URL the agent is working on
+        runner_type (AgentRunRunnerType | Unset): Execution backend selected for this run
         runtime_id (str | Unset): ID of the runtime executing this agent run
         shared (bool | Unset): Whether this agent run is shared publicly
         status (AgentRunStatus | Unset): Current status of the agent run (pending, running, successful, failed,
@@ -48,6 +52,8 @@ class AgentRun:
     approval: bool | Unset = UNSET
     approved_at: datetime.datetime | Unset = UNSET
     branch: str | Unset = UNSET
+    devbox_instance_id: str | Unset = UNSET
+    devbox_instance_session_id: str | Unset = UNSET
     error: str | Unset = UNSET
     flow_id: str | Unset = UNSET
     followup: bool | Unset = UNSET
@@ -59,6 +65,7 @@ class AgentRun:
     mode: AgentRunMode | Unset = UNSET
     prompt: str | Unset = UNSET
     repository: str | Unset = UNSET
+    runner_type: AgentRunRunnerType | Unset = UNSET
     runtime_id: str | Unset = UNSET
     shared: bool | Unset = UNSET
     status: AgentRunStatus | Unset = UNSET
@@ -74,6 +81,10 @@ class AgentRun:
             approved_at = self.approved_at.isoformat()
 
         branch = self.branch
+
+        devbox_instance_id = self.devbox_instance_id
+
+        devbox_instance_session_id = self.devbox_instance_session_id
 
         error = self.error
 
@@ -103,6 +114,10 @@ class AgentRun:
 
         repository = self.repository
 
+        runner_type: str | Unset = UNSET
+        if not isinstance(self.runner_type, Unset):
+            runner_type = self.runner_type.value
+
         runtime_id = self.runtime_id
 
         shared = self.shared
@@ -126,6 +141,10 @@ class AgentRun:
             field_dict["approved_at"] = approved_at
         if branch is not UNSET:
             field_dict["branch"] = branch
+        if devbox_instance_id is not UNSET:
+            field_dict["devbox_instance_id"] = devbox_instance_id
+        if devbox_instance_session_id is not UNSET:
+            field_dict["devbox_instance_session_id"] = devbox_instance_session_id
         if error is not UNSET:
             field_dict["error"] = error
         if flow_id is not UNSET:
@@ -148,6 +167,8 @@ class AgentRun:
             field_dict["prompt"] = prompt
         if repository is not UNSET:
             field_dict["repository"] = repository
+        if runner_type is not UNSET:
+            field_dict["runner_type"] = runner_type
         if runtime_id is not UNSET:
             field_dict["runtime_id"] = runtime_id
         if shared is not UNSET:
@@ -174,6 +195,10 @@ class AgentRun:
             approved_at = datetime.datetime.fromisoformat(_approved_at)
 
         branch = d.pop("branch", UNSET)
+
+        devbox_instance_id = d.pop("devbox_instance_id", UNSET)
+
+        devbox_instance_session_id = d.pop("devbox_instance_session_id", UNSET)
 
         error = d.pop("error", UNSET)
 
@@ -212,6 +237,13 @@ class AgentRun:
 
         repository = d.pop("repository", UNSET)
 
+        _runner_type = d.pop("runner_type", UNSET)
+        runner_type: AgentRunRunnerType | Unset
+        if isinstance(_runner_type, Unset):
+            runner_type = UNSET
+        else:
+            runner_type = AgentRunRunnerType(_runner_type)
+
         runtime_id = d.pop("runtime_id", UNSET)
 
         shared = d.pop("shared", UNSET)
@@ -236,6 +268,8 @@ class AgentRun:
             approval=approval,
             approved_at=approved_at,
             branch=branch,
+            devbox_instance_id=devbox_instance_id,
+            devbox_instance_session_id=devbox_instance_session_id,
             error=error,
             flow_id=flow_id,
             followup=followup,
@@ -247,6 +281,7 @@ class AgentRun:
             mode=mode,
             prompt=prompt,
             repository=repository,
+            runner_type=runner_type,
             runtime_id=runtime_id,
             shared=shared,
             status=status,

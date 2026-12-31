@@ -38,6 +38,12 @@ const (
 	AgentRunModeWrite   AgentRunMode = "write"
 )
 
+// Defines values for AgentRunRunnerType.
+const (
+	AgentRunRunnerTypeDevbox     AgentRunRunnerType = "devbox"
+	AgentRunRunnerTypeKubernetes AgentRunRunnerType = "kubernetes"
+)
+
 // Defines values for AgentRunStatus.
 const (
 	AgentRunStatusBabysitting     AgentRunStatus = "babysitting"
@@ -54,6 +60,12 @@ const (
 	AgentRunInputModeAnalyze AgentRunInputMode = "analyze"
 	AgentRunInputModeReview  AgentRunInputMode = "review"
 	AgentRunInputModeWrite   AgentRunInputMode = "write"
+)
+
+// Defines values for AgentRuntimeRunnerType.
+const (
+	AgentRuntimeRunnerTypeDevbox     AgentRuntimeRunnerType = "devbox"
+	AgentRuntimeRunnerTypeKubernetes AgentRuntimeRunnerType = "kubernetes"
 )
 
 // Defines values for AgentRuntimeType.
@@ -110,6 +122,108 @@ const (
 	Addon          ClusterUpgradeStepType = "addon"
 	CloudAddon     ClusterUpgradeStepType = "cloud_addon"
 	Infrastructure ClusterUpgradeStepType = "infrastructure"
+)
+
+// Defines values for DevboxStatus.
+const (
+	DevboxStatusDegraded DevboxStatus = "degraded"
+	DevboxStatusFailed   DevboxStatus = "failed"
+	DevboxStatusPending  DevboxStatus = "pending"
+	DevboxStatusReady    DevboxStatus = "ready"
+)
+
+// Defines values for DevboxInstanceAgent.
+const (
+	DevboxInstanceAgentAgy      DevboxInstanceAgent = "agy"
+	DevboxInstanceAgentClaude   DevboxInstanceAgent = "claude"
+	DevboxInstanceAgentCodex    DevboxInstanceAgent = "codex"
+	DevboxInstanceAgentGemini   DevboxInstanceAgent = "gemini"
+	DevboxInstanceAgentOpencode DevboxInstanceAgent = "opencode"
+	DevboxInstanceAgentPi       DevboxInstanceAgent = "pi"
+)
+
+// Defines values for DevboxInstanceForegroundState.
+const (
+	DevboxInstanceForegroundStateIdle           DevboxInstanceForegroundState = "idle"
+	DevboxInstanceForegroundStateRequiresAction DevboxInstanceForegroundState = "requires_action"
+	DevboxInstanceForegroundStateRunning        DevboxInstanceForegroundState = "running"
+)
+
+// Defines values for DevboxInstanceStatus.
+const (
+	DevboxInstanceStatusCancelled    DevboxInstanceStatus = "cancelled"
+	DevboxInstanceStatusCompleted    DevboxInstanceStatus = "completed"
+	DevboxInstanceStatusFailed       DevboxInstanceStatus = "failed"
+	DevboxInstanceStatusPending      DevboxInstanceStatus = "pending"
+	DevboxInstanceStatusProvisioning DevboxInstanceStatus = "provisioning"
+	DevboxInstanceStatusRunning      DevboxInstanceStatus = "running"
+	DevboxInstanceStatusSnapshotting DevboxInstanceStatus = "snapshotting"
+	DevboxInstanceStatusSuspended    DevboxInstanceStatus = "suspended"
+)
+
+// Defines values for DevboxInstanceInputAgent.
+const (
+	DevboxInstanceInputAgentAgy      DevboxInstanceInputAgent = "agy"
+	DevboxInstanceInputAgentClaude   DevboxInstanceInputAgent = "claude"
+	DevboxInstanceInputAgentCodex    DevboxInstanceInputAgent = "codex"
+	DevboxInstanceInputAgentGemini   DevboxInstanceInputAgent = "gemini"
+	DevboxInstanceInputAgentOpencode DevboxInstanceInputAgent = "opencode"
+	DevboxInstanceInputAgentPi       DevboxInstanceInputAgent = "pi"
+)
+
+// Defines values for DevboxSnapshotFidelity.
+const (
+	Filesystem DevboxSnapshotFidelity = "filesystem"
+	Memory     DevboxSnapshotFidelity = "memory"
+)
+
+// Defines values for DevboxSnapshotStatus.
+const (
+	DevboxSnapshotStatusDeleting DevboxSnapshotStatus = "deleting"
+	DevboxSnapshotStatusFailed   DevboxSnapshotStatus = "failed"
+	DevboxSnapshotStatusPending  DevboxSnapshotStatus = "pending"
+	DevboxSnapshotStatusReady    DevboxSnapshotStatus = "ready"
+)
+
+// Defines values for DevboxThreadAgent.
+const (
+	DevboxThreadAgentAgy      DevboxThreadAgent = "agy"
+	DevboxThreadAgentClaude   DevboxThreadAgent = "claude"
+	DevboxThreadAgentCodex    DevboxThreadAgent = "codex"
+	DevboxThreadAgentGemini   DevboxThreadAgent = "gemini"
+	DevboxThreadAgentOpencode DevboxThreadAgent = "opencode"
+	DevboxThreadAgentPi       DevboxThreadAgent = "pi"
+)
+
+// Defines values for DevboxThreadForegroundState.
+const (
+	DevboxThreadForegroundStateIdle           DevboxThreadForegroundState = "idle"
+	DevboxThreadForegroundStateRequiresAction DevboxThreadForegroundState = "requires_action"
+	DevboxThreadForegroundStateRunning        DevboxThreadForegroundState = "running"
+)
+
+// Defines values for DevboxThreadKind.
+const (
+	Subagent DevboxThreadKind = "subagent"
+	Thread   DevboxThreadKind = "thread"
+)
+
+// Defines values for DevboxThreadStatus.
+const (
+	DevboxThreadStatusActive  DevboxThreadStatus = "active"
+	DevboxThreadStatusClosed  DevboxThreadStatus = "closed"
+	DevboxThreadStatusDeleted DevboxThreadStatus = "deleted"
+	DevboxThreadStatusWaiting DevboxThreadStatus = "waiting"
+)
+
+// Defines values for DevboxThreadInputAgent.
+const (
+	DevboxThreadInputAgentAgy      DevboxThreadInputAgent = "agy"
+	DevboxThreadInputAgentClaude   DevboxThreadInputAgent = "claude"
+	DevboxThreadInputAgentCodex    DevboxThreadInputAgent = "codex"
+	DevboxThreadInputAgentGemini   DevboxThreadInputAgent = "gemini"
+	DevboxThreadInputAgentOpencode DevboxThreadInputAgent = "opencode"
+	DevboxThreadInputAgentPi       DevboxThreadInputAgent = "pi"
 )
 
 // Defines values for GitRepositoryAuthMethod.
@@ -339,11 +453,11 @@ const (
 
 // Defines values for StackRunType.
 const (
-	StackRunTypeAnsible    StackRunType = "ansible"
-	StackRunTypeCustom     StackRunType = "custom"
-	StackRunTypePulumi     StackRunType = "pulumi"
-	StackRunTypeTerraform  StackRunType = "terraform"
-	StackRunTypeTerragrunt StackRunType = "terragrunt"
+	Ansible    StackRunType = "ansible"
+	Custom     StackRunType = "custom"
+	Pulumi     StackRunType = "pulumi"
+	Terraform  StackRunType = "terraform"
+	Terragrunt StackRunType = "terragrunt"
 )
 
 // Defines values for WorkbenchBudgetUnit.
@@ -376,10 +490,10 @@ const (
 
 // Defines values for ListAgentRuntimesParamsType.
 const (
-	Claude   ListAgentRuntimesParamsType = "claude"
-	Custom   ListAgentRuntimesParamsType = "custom"
-	Gemini   ListAgentRuntimesParamsType = "gemini"
-	Opencode ListAgentRuntimesParamsType = "opencode"
+	ListAgentRuntimesParamsTypeClaude   ListAgentRuntimesParamsType = "claude"
+	ListAgentRuntimesParamsTypeCustom   ListAgentRuntimesParamsType = "custom"
+	ListAgentRuntimesParamsTypeGemini   ListAgentRuntimesParamsType = "gemini"
+	ListAgentRuntimesParamsTypeOpencode ListAgentRuntimesParamsType = "opencode"
 )
 
 // Defines values for ListSentinelsParamsStatus.
@@ -387,6 +501,18 @@ const (
 	ListSentinelsParamsStatusFailed  ListSentinelsParamsStatus = "failed"
 	ListSentinelsParamsStatusPending ListSentinelsParamsStatus = "pending"
 	ListSentinelsParamsStatusSuccess ListSentinelsParamsStatus = "success"
+)
+
+// Defines values for ListDevboxInstancesParamsStatus.
+const (
+	ListDevboxInstancesParamsStatusCancelled    ListDevboxInstancesParamsStatus = "cancelled"
+	ListDevboxInstancesParamsStatusCompleted    ListDevboxInstancesParamsStatus = "completed"
+	ListDevboxInstancesParamsStatusFailed       ListDevboxInstancesParamsStatus = "failed"
+	ListDevboxInstancesParamsStatusPending      ListDevboxInstancesParamsStatus = "pending"
+	ListDevboxInstancesParamsStatusProvisioning ListDevboxInstancesParamsStatus = "provisioning"
+	ListDevboxInstancesParamsStatusRunning      ListDevboxInstancesParamsStatus = "running"
+	ListDevboxInstancesParamsStatusSnapshotting ListDevboxInstancesParamsStatus = "snapshotting"
+	ListDevboxInstancesParamsStatusSuspended    ListDevboxInstancesParamsStatus = "suspended"
 )
 
 // Defines values for ListClustersParamsCompliance.
@@ -410,13 +536,13 @@ const (
 
 // Defines values for ListStacksParamsStatus.
 const (
-	Cancelled       ListStacksParamsStatus = "cancelled"
-	Failed          ListStacksParamsStatus = "failed"
-	Pending         ListStacksParamsStatus = "pending"
-	PendingApproval ListStacksParamsStatus = "pending_approval"
-	Queued          ListStacksParamsStatus = "queued"
-	Running         ListStacksParamsStatus = "running"
-	Successful      ListStacksParamsStatus = "successful"
+	ListStacksParamsStatusCancelled       ListStacksParamsStatus = "cancelled"
+	ListStacksParamsStatusFailed          ListStacksParamsStatus = "failed"
+	ListStacksParamsStatusPending         ListStacksParamsStatus = "pending"
+	ListStacksParamsStatusPendingApproval ListStacksParamsStatus = "pending_approval"
+	ListStacksParamsStatusQueued          ListStacksParamsStatus = "queued"
+	ListStacksParamsStatusRunning         ListStacksParamsStatus = "running"
+	ListStacksParamsStatusSuccessful      ListStacksParamsStatus = "successful"
 )
 
 // AccessToken An access token
@@ -447,6 +573,12 @@ type AgentRun struct {
 
 	// Branch The git branch the agent is operating on (uses default branch if not set)
 	Branch *string `json:"branch,omitempty"`
+
+	// DevboxInstanceId Instance allocated to a devbox-backed run
+	DevboxInstanceId *string `json:"devbox_instance_id,omitempty"`
+
+	// DevboxInstanceSessionId Console thread created for a devbox-backed run
+	DevboxInstanceSessionId *string `json:"devbox_instance_session_id,omitempty"`
 
 	// Error Error message if the agent run failed
 	Error *string `json:"error,omitempty"`
@@ -479,6 +611,9 @@ type AgentRun struct {
 	// Repository The git repository URL the agent is working on
 	Repository *string `json:"repository,omitempty"`
 
+	// RunnerType Execution backend selected for this run
+	RunnerType *AgentRunRunnerType `json:"runner_type,omitempty"`
+
 	// RuntimeId ID of the runtime executing this agent run
 	RuntimeId *string `json:"runtime_id,omitempty"`
 
@@ -498,6 +633,9 @@ type AgentRunLanguage string
 
 // AgentRunMode Mode of the agent run (analyze for read-only analysis, write for code modifications)
 type AgentRunMode string
+
+// AgentRunRunnerType Execution backend selected for this run
+type AgentRunRunnerType string
 
 // AgentRunStatus Current status of the agent run (pending, running, successful, failed, cancelled)
 type AgentRunStatus string
@@ -556,10 +694,16 @@ type AgentRuntime struct {
 	// Name Human-readable name of this runtime
 	Name *string `json:"name,omitempty"`
 
+	// RunnerType Execution backend for new runs
+	RunnerType *AgentRuntimeRunnerType `json:"runner_type,omitempty"`
+
 	// Type Type of agent runtime (claude, opencode, gemini, custom)
 	Type      *AgentRuntimeType `json:"type,omitempty"`
 	UpdatedAt *time.Time        `json:"updated_at,omitempty"`
 }
+
+// AgentRuntimeRunnerType Execution backend for new runs
+type AgentRuntimeRunnerType string
 
 // AgentRuntimeType Type of agent runtime (claude, opencode, gemini, custom)
 type AgentRuntimeType string
@@ -731,6 +875,9 @@ type Cluster struct {
 
 	// Handle A short, unique human readable name used to identify this cluster
 	Handle *string `json:"handle,omitempty"`
+
+	// HealthScore The health score of this cluster from 0 to 100
+	HealthScore *int `json:"health_score,omitempty"`
 
 	// Id Unique identifier for the cluster
 	Id         *string    `json:"id,omitempty"`
@@ -910,6 +1057,26 @@ type ConsoleOpenAPIAIAgentSessionList struct {
 	Data *[]AgentSession `json:"data,omitempty"`
 }
 
+// ConsoleOpenAPIAIDevboxList A paginated list of devboxes
+type ConsoleOpenAPIAIDevboxList struct {
+	Data *[]Devbox `json:"data,omitempty"`
+}
+
+// ConsoleOpenAPIAIDevboxInstanceList A paginated list of devbox instances
+type ConsoleOpenAPIAIDevboxInstanceList struct {
+	Data *[]DevboxInstance `json:"data,omitempty"`
+}
+
+// ConsoleOpenAPIAIDevboxSnapshotList A paginated list of devbox snapshots
+type ConsoleOpenAPIAIDevboxSnapshotList struct {
+	Data *[]DevboxSnapshot `json:"data,omitempty"`
+}
+
+// ConsoleOpenAPIAIDevboxThreadList A list of devbox threads
+type ConsoleOpenAPIAIDevboxThreadList struct {
+	Data *[]DevboxThread `json:"data,omitempty"`
+}
+
 // ConsoleOpenAPIAISentinelList A paginated list of sentinels
 type ConsoleOpenAPIAISentinelList struct {
 	Data *[]Sentinel `json:"data,omitempty"`
@@ -1035,6 +1202,314 @@ type CreatePullRequestInput struct {
 	// Identifier Repository identifier (overrides default)
 	Identifier *string `json:"identifier,omitempty"`
 }
+
+// Devbox A sandbox template that workbenches start instances of
+type Devbox struct {
+	// AllowedRepositories Repositories instances of this devbox may check out
+	AllowedRepositories *[]string `json:"allowed_repositories,omitempty"`
+
+	// Browser Whether instances have a browser
+	Browser *bool `json:"browser,omitempty"`
+
+	// ClusterId ID of the cluster the devbox runs on
+	ClusterId *string `json:"cluster_id,omitempty"`
+
+	// DaemonVersion The devbox-daemon version new and updated instances run
+	DaemonVersion *string `json:"daemon_version,omitempty"`
+
+	// Id Unique identifier for the devbox
+	Id *string `json:"id,omitempty"`
+
+	// Image The image instances boot from
+	Image      *string    `json:"image,omitempty"`
+	InsertedAt *time.Time `json:"inserted_at,omitempty"`
+
+	// LastHeartbeatAt When the devbox runner last reported in
+	LastHeartbeatAt *time.Time `json:"last_heartbeat_at,omitempty"`
+
+	// MaxInstances The most live instances of this devbox
+	MaxInstances *int `json:"max_instances,omitempty"`
+
+	// Name Name of the devbox, unique within its cluster
+	Name *string `json:"name,omitempty"`
+
+	// Revision The number of the template revision new instances start from
+	Revision *int `json:"revision,omitempty"`
+
+	// Status Status of the devbox runner
+	Status *DevboxStatus `json:"status,omitempty"`
+
+	// TemplateRevision The template revision new instances start from
+	TemplateRevision *string    `json:"template_revision,omitempty"`
+	UpdatedAt        *time.Time `json:"updated_at,omitempty"`
+}
+
+// DevboxStatus Status of the devbox runner
+type DevboxStatus string
+
+// DevboxInstance A running (or suspended, or ended) sandbox started from a devbox for a workbench
+type DevboxInstance struct {
+	// Agent The instance's default agent
+	Agent *DevboxInstanceAgent `json:"agent,omitempty"`
+
+	// AwakeSince When the instance last woke up
+	AwakeSince *time.Time `json:"awake_since,omitempty"`
+
+	// CompletedAt When the instance ended
+	CompletedAt *time.Time `json:"completed_at,omitempty"`
+
+	// DaemonVersion The devbox-daemon version the instance runs
+	DaemonVersion *string `json:"daemon_version,omitempty"`
+
+	// DevboxId ID of the devbox the instance was started from
+	DevboxId *string `json:"devbox_id,omitempty"`
+
+	// ForegroundState requires_action if any thread needs a person
+	ForegroundState *DevboxInstanceForegroundState `json:"foreground_state,omitempty"`
+
+	// Id Unique identifier for the instance
+	Id         *string    `json:"id,omitempty"`
+	InsertedAt *time.Time `json:"inserted_at,omitempty"`
+
+	// KeepAwakeUntil When a keep-awake request on the instance ends
+	KeepAwakeUntil *time.Time `json:"keep_awake_until,omitempty"`
+
+	// LastActivityAt When the instance last did anything
+	LastActivityAt *time.Time `json:"last_activity_at,omitempty"`
+
+	// MaxRunningThreads The most threads that run at once
+	MaxRunningThreads *int `json:"max_running_threads,omitempty"`
+
+	// Name Name of the instance
+	Name *string `json:"name,omitempty"`
+
+	// Repositories Repositories checked out in the instance
+	Repositories *[]string `json:"repositories,omitempty"`
+
+	// RequestedModel The model requested for the instance's agent
+	RequestedModel *string `json:"requested_model,omitempty"`
+
+	// RunningThreads Number of threads running a turn
+	RunningThreads *int `json:"running_threads,omitempty"`
+
+	// ShortSummary The summary in one short sentence
+	ShortSummary *string `json:"short_summary,omitempty"`
+
+	// SnapshotId ID of the snapshot the instance was restored from, if any
+	SnapshotId *string `json:"snapshot_id,omitempty"`
+
+	// StartedAt When the instance started
+	StartedAt *time.Time `json:"started_at,omitempty"`
+
+	// Status Lifecycle status of the instance
+	Status *DevboxInstanceStatus `json:"status,omitempty"`
+
+	// StatusReason Why the instance is in its status
+	StatusReason *string `json:"status_reason,omitempty"`
+
+	// Summary An AI-written account of what the instance has been doing
+	Summary *string `json:"summary,omitempty"`
+
+	// SuspendedAt When the instance was last suspended
+	SuspendedAt *time.Time `json:"suspended_at,omitempty"`
+
+	// TemplateRevision The template revision the instance runs
+	TemplateRevision *string    `json:"template_revision,omitempty"`
+	UpdatedAt        *time.Time `json:"updated_at,omitempty"`
+
+	// UserId ID of the user who started the instance
+	UserId *string `json:"user_id,omitempty"`
+
+	// WaitingThreads Number of threads waiting on a person
+	WaitingThreads *int `json:"waiting_threads,omitempty"`
+
+	// WorkbenchId ID of the workbench the instance belongs to
+	WorkbenchId *string `json:"workbench_id,omitempty"`
+}
+
+// DevboxInstanceAgent The instance's default agent
+type DevboxInstanceAgent string
+
+// DevboxInstanceForegroundState requires_action if any thread needs a person
+type DevboxInstanceForegroundState string
+
+// DevboxInstanceStatus Lifecycle status of the instance
+type DevboxInstanceStatus string
+
+// DevboxInstanceInput Input for starting a devbox instance on a workbench, or restoring one from a snapshot
+type DevboxInstanceInput struct {
+	// Agent Defaults to the devbox's default agent
+	Agent *DevboxInstanceInputAgent `json:"agent,omitempty"`
+
+	// DevboxId The attached devbox to start (defaults to the snapshot's devbox when restoring)
+	DevboxId *string `json:"devbox_id,omitempty"`
+
+	// MaxRunningThreads The most threads that run at once
+	MaxRunningThreads *int `json:"max_running_threads,omitempty"`
+
+	// Model Defaults to the agent's default model
+	Model *string `json:"model,omitempty"`
+
+	// Name Name of the instance
+	Name *string `json:"name,omitempty"`
+
+	// Repositories Defaults to the workbench's coding repositories allowed on the devbox
+	Repositories *[]string `json:"repositories,omitempty"`
+}
+
+// DevboxInstanceInputAgent Defaults to the devbox's default agent
+type DevboxInstanceInputAgent string
+
+// DevboxKeepAwakeInput Keeps an instance awake until a time, clamped to the devbox's limits
+type DevboxKeepAwakeInput struct {
+	// Until When the instance may be suspended again
+	Until time.Time `json:"until"`
+}
+
+// DevboxPromptInput A prompt for a devbox thread, queued if its agent is busy
+type DevboxPromptInput struct {
+	// Prompt The prompt text
+	Prompt string `json:"prompt"`
+
+	// PromptId A client-chosen id for the prompt; sending the same id again is a no-op
+	PromptId *string `json:"prompt_id,omitempty"`
+}
+
+// DevboxSnapshot A saved copy of an instance, which new instances can be restored from
+type DevboxSnapshot struct {
+	// DevboxId ID of the devbox the snapshot was taken from
+	DevboxId *string `json:"devbox_id,omitempty"`
+
+	// Error Why the snapshot failed, if it did
+	Error *string `json:"error,omitempty"`
+
+	// Fidelity Whether the snapshot keeps memory or only the filesystem
+	Fidelity *DevboxSnapshotFidelity `json:"fidelity,omitempty"`
+
+	// Id Unique identifier for the snapshot
+	Id         *string    `json:"id,omitempty"`
+	InsertedAt *time.Time `json:"inserted_at,omitempty"`
+
+	// InstanceId ID of the instance the snapshot was taken of
+	InstanceId *string `json:"instance_id,omitempty"`
+
+	// Name Name of the snapshot
+	Name *string `json:"name,omitempty"`
+
+	// SizeBytes Size of the snapshot in bytes
+	SizeBytes *int `json:"size_bytes,omitempty"`
+
+	// Status Status of the snapshot
+	Status *DevboxSnapshotStatus `json:"status,omitempty"`
+
+	// TemplateRevision The template revision the snapshot was taken at
+	TemplateRevision *string    `json:"template_revision,omitempty"`
+	UpdatedAt        *time.Time `json:"updated_at,omitempty"`
+
+	// UserId ID of the user who took the snapshot
+	UserId *string `json:"user_id,omitempty"`
+
+	// WorkbenchId ID of the workbench the snapshot belongs to
+	WorkbenchId *string `json:"workbench_id,omitempty"`
+}
+
+// DevboxSnapshotFidelity Whether the snapshot keeps memory or only the filesystem
+type DevboxSnapshotFidelity string
+
+// DevboxSnapshotStatus Status of the snapshot
+type DevboxSnapshotStatus string
+
+// DevboxSnapshotInput Input for snapshotting a devbox instance
+type DevboxSnapshotInput struct {
+	// Name Name of the snapshot
+	Name *string `json:"name,omitempty"`
+}
+
+// DevboxThread An agent session in a devbox instance, or (as a subagent) one spawned by another
+type DevboxThread struct {
+	// Agent The thread's agent
+	Agent *DevboxThreadAgent `json:"agent,omitempty"`
+
+	// Cwd The thread's working directory
+	Cwd *string `json:"cwd,omitempty"`
+
+	// ForegroundState Whether the thread is idle, running, or needs a person
+	ForegroundState *DevboxThreadForegroundState `json:"foreground_state,omitempty"`
+
+	// Id Unique identifier for the thread
+	Id         *string    `json:"id,omitempty"`
+	InsertedAt *time.Time `json:"inserted_at,omitempty"`
+
+	// InstanceId ID of the instance the thread runs in
+	InstanceId *string `json:"instance_id,omitempty"`
+
+	// Kind Whether this is a thread or a subagent
+	Kind *DevboxThreadKind `json:"kind,omitempty"`
+
+	// LastActivityAt When the thread last did anything
+	LastActivityAt *time.Time `json:"last_activity_at,omitempty"`
+
+	// ParentId For subagents, ID of the thread that spawned it
+	ParentId *string `json:"parent_id,omitempty"`
+
+	// SessionId The agent's session id, unset while a waiting thread hasn't started
+	SessionId *string `json:"session_id,omitempty"`
+
+	// Stage Where the thread sits in its lifecycle
+	Stage *string `json:"stage,omitempty"`
+
+	// Status Status of the thread
+	Status *DevboxThreadStatus `json:"status,omitempty"`
+
+	// StopReason Why the thread's last turn stopped
+	StopReason *string `json:"stop_reason,omitempty"`
+
+	// Title The thread's title
+	Title     *string    `json:"title,omitempty"`
+	UpdatedAt *time.Time `json:"updated_at,omitempty"`
+
+	// UserId ID of the user who started the thread
+	UserId *string `json:"user_id,omitempty"`
+
+	// WorktreeRepos Repositories the thread has its own worktree of
+	WorktreeRepos *[]string `json:"worktree_repos,omitempty"`
+}
+
+// DevboxThreadAgent The thread's agent
+type DevboxThreadAgent string
+
+// DevboxThreadForegroundState Whether the thread is idle, running, or needs a person
+type DevboxThreadForegroundState string
+
+// DevboxThreadKind Whether this is a thread or a subagent
+type DevboxThreadKind string
+
+// DevboxThreadStatus Status of the thread
+type DevboxThreadStatus string
+
+// DevboxThreadInput Input for starting a thread in a devbox instance
+type DevboxThreadInput struct {
+	// Agent Defaults to the instance's agent
+	Agent *DevboxThreadInputAgent `json:"agent,omitempty"`
+
+	// Cwd ~ or ~/<repository>
+	Cwd *string `json:"cwd,omitempty"`
+
+	// Model Defaults to the agent's default model
+	Model *string `json:"model,omitempty"`
+
+	// Prompt An optional first prompt
+	Prompt *string `json:"prompt,omitempty"`
+
+	// Title Title of the thread
+	Title *string `json:"title,omitempty"`
+
+	// WorktreeRepos Repositories to give the thread its own worktree of
+	WorktreeRepos *[]string `json:"worktree_repos,omitempty"`
+}
+
+// DevboxThreadInputAgent Defaults to the instance's agent
+type DevboxThreadInputAgent string
 
 // Git Git reference configuration
 type Git struct {
@@ -1855,6 +2330,9 @@ type SentinelRunJob struct {
 	// CompletedAt Timestamp when the job completed
 	CompletedAt *time.Time `json:"completed_at,omitempty"`
 
+	// Error Runtime or configuration error encountered while running the job
+	Error *string `json:"error,omitempty"`
+
 	// Format Output format of the job (plaintext, junit)
 	Format *SentinelRunJobFormat `json:"format,omitempty"`
 
@@ -2451,6 +2929,20 @@ type WorkbenchJobResultTodo struct {
 	Title *string `json:"title,omitempty"`
 }
 
+// ListDevboxesParams defines parameters for ListDevboxes.
+type ListDevboxesParams struct {
+	Q           *string `form:"q,omitempty" json:"q,omitempty"`
+	ClusterId   *string `form:"cluster_id,omitempty" json:"cluster_id,omitempty"`
+	WorkbenchId *string `form:"workbench_id,omitempty" json:"workbench_id,omitempty"`
+	Page        *int    `form:"page,omitempty" json:"page,omitempty"`
+	PerPage     *int    `form:"per_page,omitempty" json:"per_page,omitempty"`
+}
+
+// ListDevboxThreadsParams defines parameters for ListDevboxThreads.
+type ListDevboxThreadsParams struct {
+	IncludeDeleted *bool `form:"include_deleted,omitempty" json:"include_deleted,omitempty"`
+}
+
 // ListAgentRunsParams defines parameters for ListAgentRuns.
 type ListAgentRunsParams struct {
 	RuntimeId *string `form:"runtime_id,omitempty" json:"runtime_id,omitempty"`
@@ -2509,6 +3001,24 @@ type GetWorkbenchByNameParams struct {
 	Name string `form:"name" json:"name"`
 }
 
+// ListDevboxInstancesParams defines parameters for ListDevboxInstances.
+type ListDevboxInstancesParams struct {
+	Status       *ListDevboxInstancesParamsStatus `form:"status,omitempty" json:"status,omitempty"`
+	Mine         *bool                            `form:"mine,omitempty" json:"mine,omitempty"`
+	IncludeEnded *bool                            `form:"include_ended,omitempty" json:"include_ended,omitempty"`
+	Page         *int                             `form:"page,omitempty" json:"page,omitempty"`
+	PerPage      *int                             `form:"per_page,omitempty" json:"per_page,omitempty"`
+}
+
+// ListDevboxInstancesParamsStatus defines parameters for ListDevboxInstances.
+type ListDevboxInstancesParamsStatus string
+
+// ListDevboxSnapshotsParams defines parameters for ListDevboxSnapshots.
+type ListDevboxSnapshotsParams struct {
+	Page    *int `form:"page,omitempty" json:"page,omitempty"`
+	PerPage *int `form:"per_page,omitempty" json:"per_page,omitempty"`
+}
+
 // ListWorkbenchJobsParams defines parameters for ListWorkbenchJobs.
 type ListWorkbenchJobsParams struct {
 	Page    *int `form:"page,omitempty" json:"page,omitempty"`
@@ -2517,14 +3027,16 @@ type ListWorkbenchJobsParams struct {
 
 // ListClustersParams defines parameters for ListClusters.
 type ListClustersParams struct {
-	Q           *string                       `form:"q,omitempty" json:"q,omitempty"`
-	ProjectId   *string                       `form:"project_id,omitempty" json:"project_id,omitempty"`
-	Healthy     *bool                         `form:"healthy,omitempty" json:"healthy,omitempty"`
-	Tag         *string                       `form:"tag,omitempty" json:"tag,omitempty"`
-	Upgradeable *bool                         `form:"upgradeable,omitempty" json:"upgradeable,omitempty"`
-	Compliance  *ListClustersParamsCompliance `form:"compliance,omitempty" json:"compliance,omitempty"`
-	Page        *int                          `form:"page,omitempty" json:"page,omitempty"`
-	PerPage     *int                          `form:"per_page,omitempty" json:"per_page,omitempty"`
+	Q              *string                       `form:"q,omitempty" json:"q,omitempty"`
+	ProjectId      *string                       `form:"project_id,omitempty" json:"project_id,omitempty"`
+	Healthy        *bool                         `form:"healthy,omitempty" json:"healthy,omitempty"`
+	Tag            *string                       `form:"tag,omitempty" json:"tag,omitempty"`
+	Upgradeable    *bool                         `form:"upgradeable,omitempty" json:"upgradeable,omitempty"`
+	Compliance     *ListClustersParamsCompliance `form:"compliance,omitempty" json:"compliance,omitempty"`
+	MinHealthScore *int                          `form:"min_health_score,omitempty" json:"min_health_score,omitempty"`
+	MaxHealthScore *int                          `form:"max_health_score,omitempty" json:"max_health_score,omitempty"`
+	Page           *int                          `form:"page,omitempty" json:"page,omitempty"`
+	PerPage        *int                          `form:"per_page,omitempty" json:"per_page,omitempty"`
 }
 
 // ListClustersParamsCompliance defines parameters for ListClusters.
@@ -2691,6 +3203,21 @@ type DeleteStackParams struct {
 	Detach *bool `form:"detach,omitempty" json:"detach,omitempty"`
 }
 
+// KeepDevboxInstanceAwakeJSONRequestBody defines body for KeepDevboxInstanceAwake for application/json ContentType.
+type KeepDevboxInstanceAwakeJSONRequestBody = DevboxKeepAwakeInput
+
+// CreateDevboxSnapshotJSONRequestBody defines body for CreateDevboxSnapshot for application/json ContentType.
+type CreateDevboxSnapshotJSONRequestBody = DevboxSnapshotInput
+
+// CreateDevboxThreadJSONRequestBody defines body for CreateDevboxThread for application/json ContentType.
+type CreateDevboxThreadJSONRequestBody = DevboxThreadInput
+
+// RestoreDevboxSnapshotJSONRequestBody defines body for RestoreDevboxSnapshot for application/json ContentType.
+type RestoreDevboxSnapshotJSONRequestBody = DevboxInstanceInput
+
+// PromptDevboxThreadJSONRequestBody defines body for PromptDevboxThread for application/json ContentType.
+type PromptDevboxThreadJSONRequestBody = DevboxPromptInput
+
 // CreateAgentRunJSONRequestBody defines body for CreateAgentRun for application/json ContentType.
 type CreateAgentRunJSONRequestBody = AgentRunInput
 
@@ -2702,6 +3229,9 @@ type CreateAgentSessionJSONRequestBody = AgentSessionInput
 
 // CreateQueuedPromptJSONRequestBody defines body for CreateQueuedPrompt for application/json ContentType.
 type CreateQueuedPromptJSONRequestBody = QueuedPromptInput
+
+// CreateDevboxInstanceJSONRequestBody defines body for CreateDevboxInstance for application/json ContentType.
+type CreateDevboxInstanceJSONRequestBody = DevboxInstanceInput
 
 // CreateWorkbenchJobJSONRequestBody defines body for CreateWorkbenchJob for application/json ContentType.
 type CreateWorkbenchJobJSONRequestBody = WorkbenchJobInput
@@ -2836,6 +3366,64 @@ func WithRequestEditorFn(fn RequestEditorFn) ClientOption {
 
 // The interface specification for the client above.
 type ClientInterface interface {
+	// ListDevboxes request
+	ListDevboxes(ctx context.Context, params *ListDevboxesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetDevboxInstance request
+	GetDevboxInstance(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CancelDevboxInstance request
+	CancelDevboxInstance(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CancelDevboxKeepAwake request
+	CancelDevboxKeepAwake(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// KeepDevboxInstanceAwakeWithBody request with any body
+	KeepDevboxInstanceAwakeWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	KeepDevboxInstanceAwake(ctx context.Context, id string, body KeepDevboxInstanceAwakeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ResumeDevboxInstance request
+	ResumeDevboxInstance(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateDevboxSnapshotWithBody request with any body
+	CreateDevboxSnapshotWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	CreateDevboxSnapshot(ctx context.Context, id string, body CreateDevboxSnapshotJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SuspendDevboxInstance request
+	SuspendDevboxInstance(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListDevboxThreads request
+	ListDevboxThreads(ctx context.Context, id string, params *ListDevboxThreadsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateDevboxThreadWithBody request with any body
+	CreateDevboxThreadWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	CreateDevboxThread(ctx context.Context, id string, body CreateDevboxThreadJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteDevboxSnapshot request
+	DeleteDevboxSnapshot(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetDevboxSnapshot request
+	GetDevboxSnapshot(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RestoreDevboxSnapshotWithBody request with any body
+	RestoreDevboxSnapshotWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	RestoreDevboxSnapshot(ctx context.Context, id string, body RestoreDevboxSnapshotJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetDevboxThread request
+	GetDevboxThread(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PromptDevboxThreadWithBody request with any body
+	PromptDevboxThreadWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	PromptDevboxThread(ctx context.Context, id string, body PromptDevboxThreadJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetDevbox request
+	GetDevbox(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListAgentRuns request
 	ListAgentRuns(ctx context.Context, params *ListAgentRunsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -2903,6 +3491,17 @@ type ClientInterface interface {
 
 	// GetWorkbench request
 	GetWorkbench(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListDevboxInstances request
+	ListDevboxInstances(ctx context.Context, id string, params *ListDevboxInstancesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateDevboxInstanceWithBody request with any body
+	CreateDevboxInstanceWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	CreateDevboxInstance(ctx context.Context, id string, body CreateDevboxInstanceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListDevboxSnapshots request
+	ListDevboxSnapshots(ctx context.Context, id string, params *ListDevboxSnapshotsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListWorkbenchJobs request
 	ListWorkbenchJobs(ctx context.Context, id string, params *ListWorkbenchJobsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -3141,6 +3740,258 @@ type ClientInterface interface {
 
 	// TriggerStackRun request
 	TriggerStackRun(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+}
+
+func (c *Client) ListDevboxes(ctx context.Context, params *ListDevboxesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListDevboxesRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) GetDevboxInstance(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetDevboxInstanceRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CancelDevboxInstance(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCancelDevboxInstanceRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CancelDevboxKeepAwake(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCancelDevboxKeepAwakeRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) KeepDevboxInstanceAwakeWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewKeepDevboxInstanceAwakeRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) KeepDevboxInstanceAwake(ctx context.Context, id string, body KeepDevboxInstanceAwakeJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewKeepDevboxInstanceAwakeRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) ResumeDevboxInstance(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewResumeDevboxInstanceRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CreateDevboxSnapshotWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateDevboxSnapshotRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CreateDevboxSnapshot(ctx context.Context, id string, body CreateDevboxSnapshotJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateDevboxSnapshotRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) SuspendDevboxInstance(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSuspendDevboxInstanceRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) ListDevboxThreads(ctx context.Context, id string, params *ListDevboxThreadsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListDevboxThreadsRequest(c.Server, id, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CreateDevboxThreadWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateDevboxThreadRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CreateDevboxThread(ctx context.Context, id string, body CreateDevboxThreadJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateDevboxThreadRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) DeleteDevboxSnapshot(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteDevboxSnapshotRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) GetDevboxSnapshot(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetDevboxSnapshotRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) RestoreDevboxSnapshotWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRestoreDevboxSnapshotRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) RestoreDevboxSnapshot(ctx context.Context, id string, body RestoreDevboxSnapshotJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRestoreDevboxSnapshotRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) GetDevboxThread(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetDevboxThreadRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) PromptDevboxThreadWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPromptDevboxThreadRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) PromptDevboxThread(ctx context.Context, id string, body PromptDevboxThreadJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPromptDevboxThreadRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) GetDevbox(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetDevboxRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
 }
 
 func (c *Client) ListAgentRuns(ctx context.Context, params *ListAgentRunsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -3421,6 +4272,54 @@ func (c *Client) DeleteQueuedPrompt(ctx context.Context, id string, reqEditors .
 
 func (c *Client) GetWorkbench(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetWorkbenchRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) ListDevboxInstances(ctx context.Context, id string, params *ListDevboxInstancesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListDevboxInstancesRequest(c.Server, id, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CreateDevboxInstanceWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateDevboxInstanceRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CreateDevboxInstance(ctx context.Context, id string, body CreateDevboxInstanceJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateDevboxInstanceRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) ListDevboxSnapshots(ctx context.Context, id string, params *ListDevboxSnapshotsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListDevboxSnapshotsRequest(c.Server, id, params)
 	if err != nil {
 		return nil, err
 	}
@@ -4463,6 +5362,716 @@ func (c *Client) TriggerStackRun(ctx context.Context, id string, reqEditors ...R
 	return c.Client.Do(req)
 }
 
+// NewListDevboxesRequest generates requests for ListDevboxes
+func NewListDevboxesRequest(server string, params *ListDevboxesParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/api/ai/devboxes")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.Q != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "q", runtime.ParamLocationQuery, *params.Q); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.ClusterId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "cluster_id", runtime.ParamLocationQuery, *params.ClusterId); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.WorkbenchId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "workbench_id", runtime.ParamLocationQuery, *params.WorkbenchId); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "page", runtime.ParamLocationQuery, *params.Page); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.PerPage != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "per_page", runtime.ParamLocationQuery, *params.PerPage); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetDevboxInstanceRequest generates requests for GetDevboxInstance
+func NewGetDevboxInstanceRequest(server string, id string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "id", runtime.ParamLocationPath, id)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/api/ai/devboxes/instances/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCancelDevboxInstanceRequest generates requests for CancelDevboxInstance
+func NewCancelDevboxInstanceRequest(server string, id string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "id", runtime.ParamLocationPath, id)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/api/ai/devboxes/instances/%s/cancel", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCancelDevboxKeepAwakeRequest generates requests for CancelDevboxKeepAwake
+func NewCancelDevboxKeepAwakeRequest(server string, id string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "id", runtime.ParamLocationPath, id)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/api/ai/devboxes/instances/%s/keepawake", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("DELETE", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewKeepDevboxInstanceAwakeRequest calls the generic KeepDevboxInstanceAwake builder with application/json body
+func NewKeepDevboxInstanceAwakeRequest(server string, id string, body KeepDevboxInstanceAwakeJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewKeepDevboxInstanceAwakeRequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewKeepDevboxInstanceAwakeRequestWithBody generates requests for KeepDevboxInstanceAwake with any type of body
+func NewKeepDevboxInstanceAwakeRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "id", runtime.ParamLocationPath, id)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/api/ai/devboxes/instances/%s/keepawake", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewResumeDevboxInstanceRequest generates requests for ResumeDevboxInstance
+func NewResumeDevboxInstanceRequest(server string, id string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "id", runtime.ParamLocationPath, id)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/api/ai/devboxes/instances/%s/resume", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCreateDevboxSnapshotRequest calls the generic CreateDevboxSnapshot builder with application/json body
+func NewCreateDevboxSnapshotRequest(server string, id string, body CreateDevboxSnapshotJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateDevboxSnapshotRequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewCreateDevboxSnapshotRequestWithBody generates requests for CreateDevboxSnapshot with any type of body
+func NewCreateDevboxSnapshotRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "id", runtime.ParamLocationPath, id)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/api/ai/devboxes/instances/%s/snapshots", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewSuspendDevboxInstanceRequest generates requests for SuspendDevboxInstance
+func NewSuspendDevboxInstanceRequest(server string, id string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "id", runtime.ParamLocationPath, id)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/api/ai/devboxes/instances/%s/suspend", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewListDevboxThreadsRequest generates requests for ListDevboxThreads
+func NewListDevboxThreadsRequest(server string, id string, params *ListDevboxThreadsParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "id", runtime.ParamLocationPath, id)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/api/ai/devboxes/instances/%s/threads", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.IncludeDeleted != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "include_deleted", runtime.ParamLocationQuery, *params.IncludeDeleted); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCreateDevboxThreadRequest calls the generic CreateDevboxThread builder with application/json body
+func NewCreateDevboxThreadRequest(server string, id string, body CreateDevboxThreadJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateDevboxThreadRequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewCreateDevboxThreadRequestWithBody generates requests for CreateDevboxThread with any type of body
+func NewCreateDevboxThreadRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "id", runtime.ParamLocationPath, id)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/api/ai/devboxes/instances/%s/threads", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewDeleteDevboxSnapshotRequest generates requests for DeleteDevboxSnapshot
+func NewDeleteDevboxSnapshotRequest(server string, id string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "id", runtime.ParamLocationPath, id)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/api/ai/devboxes/snapshots/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("DELETE", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetDevboxSnapshotRequest generates requests for GetDevboxSnapshot
+func NewGetDevboxSnapshotRequest(server string, id string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "id", runtime.ParamLocationPath, id)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/api/ai/devboxes/snapshots/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewRestoreDevboxSnapshotRequest calls the generic RestoreDevboxSnapshot builder with application/json body
+func NewRestoreDevboxSnapshotRequest(server string, id string, body RestoreDevboxSnapshotJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewRestoreDevboxSnapshotRequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewRestoreDevboxSnapshotRequestWithBody generates requests for RestoreDevboxSnapshot with any type of body
+func NewRestoreDevboxSnapshotRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "id", runtime.ParamLocationPath, id)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/api/ai/devboxes/snapshots/%s/restore", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewGetDevboxThreadRequest generates requests for GetDevboxThread
+func NewGetDevboxThreadRequest(server string, id string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "id", runtime.ParamLocationPath, id)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/api/ai/devboxes/threads/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewPromptDevboxThreadRequest calls the generic PromptDevboxThread builder with application/json body
+func NewPromptDevboxThreadRequest(server string, id string, body PromptDevboxThreadJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPromptDevboxThreadRequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewPromptDevboxThreadRequestWithBody generates requests for PromptDevboxThread with any type of body
+func NewPromptDevboxThreadRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "id", runtime.ParamLocationPath, id)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/api/ai/devboxes/threads/%s/prompts", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewGetDevboxRequest generates requests for GetDevbox
+func NewGetDevboxRequest(server string, id string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "id", runtime.ParamLocationPath, id)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/api/ai/devboxes/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewListAgentRunsRequest generates requests for ListAgentRuns
 func NewListAgentRunsRequest(server string, params *ListAgentRunsParams) (*http.Request, error) {
 	var err error
@@ -5492,6 +7101,245 @@ func NewGetWorkbenchRequest(server string, id string) (*http.Request, error) {
 	return req, nil
 }
 
+// NewListDevboxInstancesRequest generates requests for ListDevboxInstances
+func NewListDevboxInstancesRequest(server string, id string, params *ListDevboxInstancesParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "id", runtime.ParamLocationPath, id)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/api/ai/workbenches/%s/devboxes/instances", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.Status != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "status", runtime.ParamLocationQuery, *params.Status); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.Mine != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "mine", runtime.ParamLocationQuery, *params.Mine); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.IncludeEnded != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "include_ended", runtime.ParamLocationQuery, *params.IncludeEnded); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "page", runtime.ParamLocationQuery, *params.Page); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.PerPage != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "per_page", runtime.ParamLocationQuery, *params.PerPage); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCreateDevboxInstanceRequest calls the generic CreateDevboxInstance builder with application/json body
+func NewCreateDevboxInstanceRequest(server string, id string, body CreateDevboxInstanceJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateDevboxInstanceRequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewCreateDevboxInstanceRequestWithBody generates requests for CreateDevboxInstance with any type of body
+func NewCreateDevboxInstanceRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "id", runtime.ParamLocationPath, id)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/api/ai/workbenches/%s/devboxes/instances", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewListDevboxSnapshotsRequest generates requests for ListDevboxSnapshots
+func NewListDevboxSnapshotsRequest(server string, id string, params *ListDevboxSnapshotsParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "id", runtime.ParamLocationPath, id)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/api/ai/workbenches/%s/devboxes/snapshots", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "page", runtime.ParamLocationQuery, *params.Page); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.PerPage != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "per_page", runtime.ParamLocationQuery, *params.PerPage); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewListWorkbenchJobsRequest generates requests for ListWorkbenchJobs
 func NewListWorkbenchJobsRequest(server string, id string, params *ListWorkbenchJobsParams) (*http.Request, error) {
 	var err error
@@ -5716,6 +7564,38 @@ func NewListClustersRequest(server string, params *ListClustersParams) (*http.Re
 		if params.Compliance != nil {
 
 			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "compliance", runtime.ParamLocationQuery, *params.Compliance); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.MinHealthScore != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "min_health_score", runtime.ParamLocationQuery, *params.MinHealthScore); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.MaxHealthScore != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "max_health_score", runtime.ParamLocationQuery, *params.MaxHealthScore); err != nil {
 				return nil, err
 			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
 				return nil, err
@@ -9107,6 +10987,64 @@ func WithBaseURL(baseURL string) ClientOption {
 
 // ClientWithResponsesInterface is the interface specification for the client with responses above.
 type ClientWithResponsesInterface interface {
+	// ListDevboxesWithResponse request
+	ListDevboxesWithResponse(ctx context.Context, params *ListDevboxesParams, reqEditors ...RequestEditorFn) (*ListDevboxesResponse, error)
+
+	// GetDevboxInstanceWithResponse request
+	GetDevboxInstanceWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*GetDevboxInstanceResponse, error)
+
+	// CancelDevboxInstanceWithResponse request
+	CancelDevboxInstanceWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*CancelDevboxInstanceResponse, error)
+
+	// CancelDevboxKeepAwakeWithResponse request
+	CancelDevboxKeepAwakeWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*CancelDevboxKeepAwakeResponse, error)
+
+	// KeepDevboxInstanceAwakeWithBodyWithResponse request with any body
+	KeepDevboxInstanceAwakeWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*KeepDevboxInstanceAwakeResponse, error)
+
+	KeepDevboxInstanceAwakeWithResponse(ctx context.Context, id string, body KeepDevboxInstanceAwakeJSONRequestBody, reqEditors ...RequestEditorFn) (*KeepDevboxInstanceAwakeResponse, error)
+
+	// ResumeDevboxInstanceWithResponse request
+	ResumeDevboxInstanceWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*ResumeDevboxInstanceResponse, error)
+
+	// CreateDevboxSnapshotWithBodyWithResponse request with any body
+	CreateDevboxSnapshotWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateDevboxSnapshotResponse, error)
+
+	CreateDevboxSnapshotWithResponse(ctx context.Context, id string, body CreateDevboxSnapshotJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateDevboxSnapshotResponse, error)
+
+	// SuspendDevboxInstanceWithResponse request
+	SuspendDevboxInstanceWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*SuspendDevboxInstanceResponse, error)
+
+	// ListDevboxThreadsWithResponse request
+	ListDevboxThreadsWithResponse(ctx context.Context, id string, params *ListDevboxThreadsParams, reqEditors ...RequestEditorFn) (*ListDevboxThreadsResponse, error)
+
+	// CreateDevboxThreadWithBodyWithResponse request with any body
+	CreateDevboxThreadWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateDevboxThreadResponse, error)
+
+	CreateDevboxThreadWithResponse(ctx context.Context, id string, body CreateDevboxThreadJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateDevboxThreadResponse, error)
+
+	// DeleteDevboxSnapshotWithResponse request
+	DeleteDevboxSnapshotWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*DeleteDevboxSnapshotResponse, error)
+
+	// GetDevboxSnapshotWithResponse request
+	GetDevboxSnapshotWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*GetDevboxSnapshotResponse, error)
+
+	// RestoreDevboxSnapshotWithBodyWithResponse request with any body
+	RestoreDevboxSnapshotWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RestoreDevboxSnapshotResponse, error)
+
+	RestoreDevboxSnapshotWithResponse(ctx context.Context, id string, body RestoreDevboxSnapshotJSONRequestBody, reqEditors ...RequestEditorFn) (*RestoreDevboxSnapshotResponse, error)
+
+	// GetDevboxThreadWithResponse request
+	GetDevboxThreadWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*GetDevboxThreadResponse, error)
+
+	// PromptDevboxThreadWithBodyWithResponse request with any body
+	PromptDevboxThreadWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PromptDevboxThreadResponse, error)
+
+	PromptDevboxThreadWithResponse(ctx context.Context, id string, body PromptDevboxThreadJSONRequestBody, reqEditors ...RequestEditorFn) (*PromptDevboxThreadResponse, error)
+
+	// GetDevboxWithResponse request
+	GetDevboxWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*GetDevboxResponse, error)
+
 	// ListAgentRunsWithResponse request
 	ListAgentRunsWithResponse(ctx context.Context, params *ListAgentRunsParams, reqEditors ...RequestEditorFn) (*ListAgentRunsResponse, error)
 
@@ -9174,6 +11112,17 @@ type ClientWithResponsesInterface interface {
 
 	// GetWorkbenchWithResponse request
 	GetWorkbenchWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*GetWorkbenchResponse, error)
+
+	// ListDevboxInstancesWithResponse request
+	ListDevboxInstancesWithResponse(ctx context.Context, id string, params *ListDevboxInstancesParams, reqEditors ...RequestEditorFn) (*ListDevboxInstancesResponse, error)
+
+	// CreateDevboxInstanceWithBodyWithResponse request with any body
+	CreateDevboxInstanceWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateDevboxInstanceResponse, error)
+
+	CreateDevboxInstanceWithResponse(ctx context.Context, id string, body CreateDevboxInstanceJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateDevboxInstanceResponse, error)
+
+	// ListDevboxSnapshotsWithResponse request
+	ListDevboxSnapshotsWithResponse(ctx context.Context, id string, params *ListDevboxSnapshotsParams, reqEditors ...RequestEditorFn) (*ListDevboxSnapshotsResponse, error)
 
 	// ListWorkbenchJobsWithResponse request
 	ListWorkbenchJobsWithResponse(ctx context.Context, id string, params *ListWorkbenchJobsParams, reqEditors ...RequestEditorFn) (*ListWorkbenchJobsResponse, error)
@@ -9412,6 +11361,358 @@ type ClientWithResponsesInterface interface {
 
 	// TriggerStackRunWithResponse request
 	TriggerStackRunWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*TriggerStackRunResponse, error)
+}
+
+type ListDevboxesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *ConsoleOpenAPIAIDevboxList
+}
+
+// Status returns HTTPResponse.Status
+func (r ListDevboxesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListDevboxesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type GetDevboxInstanceResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *DevboxInstance
+}
+
+// Status returns HTTPResponse.Status
+func (r GetDevboxInstanceResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetDevboxInstanceResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type CancelDevboxInstanceResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *DevboxInstance
+}
+
+// Status returns HTTPResponse.Status
+func (r CancelDevboxInstanceResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CancelDevboxInstanceResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type CancelDevboxKeepAwakeResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *DevboxInstance
+}
+
+// Status returns HTTPResponse.Status
+func (r CancelDevboxKeepAwakeResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CancelDevboxKeepAwakeResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type KeepDevboxInstanceAwakeResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *DevboxInstance
+}
+
+// Status returns HTTPResponse.Status
+func (r KeepDevboxInstanceAwakeResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r KeepDevboxInstanceAwakeResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type ResumeDevboxInstanceResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *DevboxInstance
+}
+
+// Status returns HTTPResponse.Status
+func (r ResumeDevboxInstanceResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ResumeDevboxInstanceResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type CreateDevboxSnapshotResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *DevboxSnapshot
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateDevboxSnapshotResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateDevboxSnapshotResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type SuspendDevboxInstanceResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *DevboxInstance
+}
+
+// Status returns HTTPResponse.Status
+func (r SuspendDevboxInstanceResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SuspendDevboxInstanceResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type ListDevboxThreadsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *ConsoleOpenAPIAIDevboxThreadList
+}
+
+// Status returns HTTPResponse.Status
+func (r ListDevboxThreadsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListDevboxThreadsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type CreateDevboxThreadResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *DevboxThread
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateDevboxThreadResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateDevboxThreadResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type DeleteDevboxSnapshotResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *DevboxSnapshot
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteDevboxSnapshotResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteDevboxSnapshotResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type GetDevboxSnapshotResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *DevboxSnapshot
+}
+
+// Status returns HTTPResponse.Status
+func (r GetDevboxSnapshotResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetDevboxSnapshotResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type RestoreDevboxSnapshotResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *DevboxInstance
+}
+
+// Status returns HTTPResponse.Status
+func (r RestoreDevboxSnapshotResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RestoreDevboxSnapshotResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type GetDevboxThreadResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *DevboxThread
+}
+
+// Status returns HTTPResponse.Status
+func (r GetDevboxThreadResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetDevboxThreadResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type PromptDevboxThreadResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *DevboxThread
+}
+
+// Status returns HTTPResponse.Status
+func (r PromptDevboxThreadResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PromptDevboxThreadResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type GetDevboxResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *Devbox
+}
+
+// Status returns HTTPResponse.Status
+func (r GetDevboxResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetDevboxResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
 }
 
 type ListAgentRunsResponse struct {
@@ -9848,6 +12149,72 @@ func (r GetWorkbenchResponse) Status() string {
 
 // StatusCode returns HTTPResponse.StatusCode
 func (r GetWorkbenchResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type ListDevboxInstancesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *ConsoleOpenAPIAIDevboxInstanceList
+}
+
+// Status returns HTTPResponse.Status
+func (r ListDevboxInstancesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListDevboxInstancesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type CreateDevboxInstanceResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *DevboxInstance
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateDevboxInstanceResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateDevboxInstanceResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type ListDevboxSnapshotsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *ConsoleOpenAPIAIDevboxSnapshotList
+}
+
+// Status returns HTTPResponse.Status
+func (r ListDevboxSnapshotsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListDevboxSnapshotsResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -11306,6 +13673,190 @@ func (r TriggerStackRunResponse) StatusCode() int {
 	return 0
 }
 
+// ListDevboxesWithResponse request returning *ListDevboxesResponse
+func (c *ClientWithResponses) ListDevboxesWithResponse(ctx context.Context, params *ListDevboxesParams, reqEditors ...RequestEditorFn) (*ListDevboxesResponse, error) {
+	rsp, err := c.ListDevboxes(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListDevboxesResponse(rsp)
+}
+
+// GetDevboxInstanceWithResponse request returning *GetDevboxInstanceResponse
+func (c *ClientWithResponses) GetDevboxInstanceWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*GetDevboxInstanceResponse, error) {
+	rsp, err := c.GetDevboxInstance(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetDevboxInstanceResponse(rsp)
+}
+
+// CancelDevboxInstanceWithResponse request returning *CancelDevboxInstanceResponse
+func (c *ClientWithResponses) CancelDevboxInstanceWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*CancelDevboxInstanceResponse, error) {
+	rsp, err := c.CancelDevboxInstance(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCancelDevboxInstanceResponse(rsp)
+}
+
+// CancelDevboxKeepAwakeWithResponse request returning *CancelDevboxKeepAwakeResponse
+func (c *ClientWithResponses) CancelDevboxKeepAwakeWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*CancelDevboxKeepAwakeResponse, error) {
+	rsp, err := c.CancelDevboxKeepAwake(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCancelDevboxKeepAwakeResponse(rsp)
+}
+
+// KeepDevboxInstanceAwakeWithBodyWithResponse request with arbitrary body returning *KeepDevboxInstanceAwakeResponse
+func (c *ClientWithResponses) KeepDevboxInstanceAwakeWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*KeepDevboxInstanceAwakeResponse, error) {
+	rsp, err := c.KeepDevboxInstanceAwakeWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseKeepDevboxInstanceAwakeResponse(rsp)
+}
+
+func (c *ClientWithResponses) KeepDevboxInstanceAwakeWithResponse(ctx context.Context, id string, body KeepDevboxInstanceAwakeJSONRequestBody, reqEditors ...RequestEditorFn) (*KeepDevboxInstanceAwakeResponse, error) {
+	rsp, err := c.KeepDevboxInstanceAwake(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseKeepDevboxInstanceAwakeResponse(rsp)
+}
+
+// ResumeDevboxInstanceWithResponse request returning *ResumeDevboxInstanceResponse
+func (c *ClientWithResponses) ResumeDevboxInstanceWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*ResumeDevboxInstanceResponse, error) {
+	rsp, err := c.ResumeDevboxInstance(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseResumeDevboxInstanceResponse(rsp)
+}
+
+// CreateDevboxSnapshotWithBodyWithResponse request with arbitrary body returning *CreateDevboxSnapshotResponse
+func (c *ClientWithResponses) CreateDevboxSnapshotWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateDevboxSnapshotResponse, error) {
+	rsp, err := c.CreateDevboxSnapshotWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateDevboxSnapshotResponse(rsp)
+}
+
+func (c *ClientWithResponses) CreateDevboxSnapshotWithResponse(ctx context.Context, id string, body CreateDevboxSnapshotJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateDevboxSnapshotResponse, error) {
+	rsp, err := c.CreateDevboxSnapshot(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateDevboxSnapshotResponse(rsp)
+}
+
+// SuspendDevboxInstanceWithResponse request returning *SuspendDevboxInstanceResponse
+func (c *ClientWithResponses) SuspendDevboxInstanceWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*SuspendDevboxInstanceResponse, error) {
+	rsp, err := c.SuspendDevboxInstance(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSuspendDevboxInstanceResponse(rsp)
+}
+
+// ListDevboxThreadsWithResponse request returning *ListDevboxThreadsResponse
+func (c *ClientWithResponses) ListDevboxThreadsWithResponse(ctx context.Context, id string, params *ListDevboxThreadsParams, reqEditors ...RequestEditorFn) (*ListDevboxThreadsResponse, error) {
+	rsp, err := c.ListDevboxThreads(ctx, id, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListDevboxThreadsResponse(rsp)
+}
+
+// CreateDevboxThreadWithBodyWithResponse request with arbitrary body returning *CreateDevboxThreadResponse
+func (c *ClientWithResponses) CreateDevboxThreadWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateDevboxThreadResponse, error) {
+	rsp, err := c.CreateDevboxThreadWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateDevboxThreadResponse(rsp)
+}
+
+func (c *ClientWithResponses) CreateDevboxThreadWithResponse(ctx context.Context, id string, body CreateDevboxThreadJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateDevboxThreadResponse, error) {
+	rsp, err := c.CreateDevboxThread(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateDevboxThreadResponse(rsp)
+}
+
+// DeleteDevboxSnapshotWithResponse request returning *DeleteDevboxSnapshotResponse
+func (c *ClientWithResponses) DeleteDevboxSnapshotWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*DeleteDevboxSnapshotResponse, error) {
+	rsp, err := c.DeleteDevboxSnapshot(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteDevboxSnapshotResponse(rsp)
+}
+
+// GetDevboxSnapshotWithResponse request returning *GetDevboxSnapshotResponse
+func (c *ClientWithResponses) GetDevboxSnapshotWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*GetDevboxSnapshotResponse, error) {
+	rsp, err := c.GetDevboxSnapshot(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetDevboxSnapshotResponse(rsp)
+}
+
+// RestoreDevboxSnapshotWithBodyWithResponse request with arbitrary body returning *RestoreDevboxSnapshotResponse
+func (c *ClientWithResponses) RestoreDevboxSnapshotWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RestoreDevboxSnapshotResponse, error) {
+	rsp, err := c.RestoreDevboxSnapshotWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRestoreDevboxSnapshotResponse(rsp)
+}
+
+func (c *ClientWithResponses) RestoreDevboxSnapshotWithResponse(ctx context.Context, id string, body RestoreDevboxSnapshotJSONRequestBody, reqEditors ...RequestEditorFn) (*RestoreDevboxSnapshotResponse, error) {
+	rsp, err := c.RestoreDevboxSnapshot(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRestoreDevboxSnapshotResponse(rsp)
+}
+
+// GetDevboxThreadWithResponse request returning *GetDevboxThreadResponse
+func (c *ClientWithResponses) GetDevboxThreadWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*GetDevboxThreadResponse, error) {
+	rsp, err := c.GetDevboxThread(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetDevboxThreadResponse(rsp)
+}
+
+// PromptDevboxThreadWithBodyWithResponse request with arbitrary body returning *PromptDevboxThreadResponse
+func (c *ClientWithResponses) PromptDevboxThreadWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PromptDevboxThreadResponse, error) {
+	rsp, err := c.PromptDevboxThreadWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePromptDevboxThreadResponse(rsp)
+}
+
+func (c *ClientWithResponses) PromptDevboxThreadWithResponse(ctx context.Context, id string, body PromptDevboxThreadJSONRequestBody, reqEditors ...RequestEditorFn) (*PromptDevboxThreadResponse, error) {
+	rsp, err := c.PromptDevboxThread(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePromptDevboxThreadResponse(rsp)
+}
+
+// GetDevboxWithResponse request returning *GetDevboxResponse
+func (c *ClientWithResponses) GetDevboxWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*GetDevboxResponse, error) {
+	rsp, err := c.GetDevbox(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetDevboxResponse(rsp)
+}
+
 // ListAgentRunsWithResponse request returning *ListAgentRunsResponse
 func (c *ClientWithResponses) ListAgentRunsWithResponse(ctx context.Context, params *ListAgentRunsParams, reqEditors ...RequestEditorFn) (*ListAgentRunsResponse, error) {
 	rsp, err := c.ListAgentRuns(ctx, params, reqEditors...)
@@ -11516,6 +14067,41 @@ func (c *ClientWithResponses) GetWorkbenchWithResponse(ctx context.Context, id s
 		return nil, err
 	}
 	return ParseGetWorkbenchResponse(rsp)
+}
+
+// ListDevboxInstancesWithResponse request returning *ListDevboxInstancesResponse
+func (c *ClientWithResponses) ListDevboxInstancesWithResponse(ctx context.Context, id string, params *ListDevboxInstancesParams, reqEditors ...RequestEditorFn) (*ListDevboxInstancesResponse, error) {
+	rsp, err := c.ListDevboxInstances(ctx, id, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListDevboxInstancesResponse(rsp)
+}
+
+// CreateDevboxInstanceWithBodyWithResponse request with arbitrary body returning *CreateDevboxInstanceResponse
+func (c *ClientWithResponses) CreateDevboxInstanceWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateDevboxInstanceResponse, error) {
+	rsp, err := c.CreateDevboxInstanceWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateDevboxInstanceResponse(rsp)
+}
+
+func (c *ClientWithResponses) CreateDevboxInstanceWithResponse(ctx context.Context, id string, body CreateDevboxInstanceJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateDevboxInstanceResponse, error) {
+	rsp, err := c.CreateDevboxInstance(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateDevboxInstanceResponse(rsp)
+}
+
+// ListDevboxSnapshotsWithResponse request returning *ListDevboxSnapshotsResponse
+func (c *ClientWithResponses) ListDevboxSnapshotsWithResponse(ctx context.Context, id string, params *ListDevboxSnapshotsParams, reqEditors ...RequestEditorFn) (*ListDevboxSnapshotsResponse, error) {
+	rsp, err := c.ListDevboxSnapshots(ctx, id, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListDevboxSnapshotsResponse(rsp)
 }
 
 // ListWorkbenchJobsWithResponse request returning *ListWorkbenchJobsResponse
@@ -12272,6 +14858,422 @@ func (c *ClientWithResponses) TriggerStackRunWithResponse(ctx context.Context, i
 	return ParseTriggerStackRunResponse(rsp)
 }
 
+// ParseListDevboxesResponse parses an HTTP response from a ListDevboxesWithResponse call
+func ParseListDevboxesResponse(rsp *http.Response) (*ListDevboxesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListDevboxesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ConsoleOpenAPIAIDevboxList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetDevboxInstanceResponse parses an HTTP response from a GetDevboxInstanceWithResponse call
+func ParseGetDevboxInstanceResponse(rsp *http.Response) (*GetDevboxInstanceResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetDevboxInstanceResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DevboxInstance
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCancelDevboxInstanceResponse parses an HTTP response from a CancelDevboxInstanceWithResponse call
+func ParseCancelDevboxInstanceResponse(rsp *http.Response) (*CancelDevboxInstanceResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CancelDevboxInstanceResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DevboxInstance
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCancelDevboxKeepAwakeResponse parses an HTTP response from a CancelDevboxKeepAwakeWithResponse call
+func ParseCancelDevboxKeepAwakeResponse(rsp *http.Response) (*CancelDevboxKeepAwakeResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CancelDevboxKeepAwakeResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DevboxInstance
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseKeepDevboxInstanceAwakeResponse parses an HTTP response from a KeepDevboxInstanceAwakeWithResponse call
+func ParseKeepDevboxInstanceAwakeResponse(rsp *http.Response) (*KeepDevboxInstanceAwakeResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &KeepDevboxInstanceAwakeResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DevboxInstance
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseResumeDevboxInstanceResponse parses an HTTP response from a ResumeDevboxInstanceWithResponse call
+func ParseResumeDevboxInstanceResponse(rsp *http.Response) (*ResumeDevboxInstanceResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ResumeDevboxInstanceResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DevboxInstance
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateDevboxSnapshotResponse parses an HTTP response from a CreateDevboxSnapshotWithResponse call
+func ParseCreateDevboxSnapshotResponse(rsp *http.Response) (*CreateDevboxSnapshotResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateDevboxSnapshotResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DevboxSnapshot
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSuspendDevboxInstanceResponse parses an HTTP response from a SuspendDevboxInstanceWithResponse call
+func ParseSuspendDevboxInstanceResponse(rsp *http.Response) (*SuspendDevboxInstanceResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SuspendDevboxInstanceResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DevboxInstance
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListDevboxThreadsResponse parses an HTTP response from a ListDevboxThreadsWithResponse call
+func ParseListDevboxThreadsResponse(rsp *http.Response) (*ListDevboxThreadsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListDevboxThreadsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ConsoleOpenAPIAIDevboxThreadList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateDevboxThreadResponse parses an HTTP response from a CreateDevboxThreadWithResponse call
+func ParseCreateDevboxThreadResponse(rsp *http.Response) (*CreateDevboxThreadResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateDevboxThreadResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DevboxThread
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteDevboxSnapshotResponse parses an HTTP response from a DeleteDevboxSnapshotWithResponse call
+func ParseDeleteDevboxSnapshotResponse(rsp *http.Response) (*DeleteDevboxSnapshotResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteDevboxSnapshotResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DevboxSnapshot
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetDevboxSnapshotResponse parses an HTTP response from a GetDevboxSnapshotWithResponse call
+func ParseGetDevboxSnapshotResponse(rsp *http.Response) (*GetDevboxSnapshotResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetDevboxSnapshotResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DevboxSnapshot
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseRestoreDevboxSnapshotResponse parses an HTTP response from a RestoreDevboxSnapshotWithResponse call
+func ParseRestoreDevboxSnapshotResponse(rsp *http.Response) (*RestoreDevboxSnapshotResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RestoreDevboxSnapshotResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DevboxInstance
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetDevboxThreadResponse parses an HTTP response from a GetDevboxThreadWithResponse call
+func ParseGetDevboxThreadResponse(rsp *http.Response) (*GetDevboxThreadResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetDevboxThreadResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DevboxThread
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePromptDevboxThreadResponse parses an HTTP response from a PromptDevboxThreadWithResponse call
+func ParsePromptDevboxThreadResponse(rsp *http.Response) (*PromptDevboxThreadResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PromptDevboxThreadResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DevboxThread
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetDevboxResponse parses an HTTP response from a GetDevboxWithResponse call
+func ParseGetDevboxResponse(rsp *http.Response) (*GetDevboxResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetDevboxResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Devbox
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseListAgentRunsResponse parses an HTTP response from a ListAgentRunsWithResponse call
 func ParseListAgentRunsResponse(rsp *http.Response) (*ListAgentRunsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -12782,6 +15784,84 @@ func ParseGetWorkbenchResponse(rsp *http.Response) (*GetWorkbenchResponse, error
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest Workbench
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListDevboxInstancesResponse parses an HTTP response from a ListDevboxInstancesWithResponse call
+func ParseListDevboxInstancesResponse(rsp *http.Response) (*ListDevboxInstancesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListDevboxInstancesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ConsoleOpenAPIAIDevboxInstanceList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateDevboxInstanceResponse parses an HTTP response from a CreateDevboxInstanceWithResponse call
+func ParseCreateDevboxInstanceResponse(rsp *http.Response) (*CreateDevboxInstanceResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateDevboxInstanceResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DevboxInstance
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListDevboxSnapshotsResponse parses an HTTP response from a ListDevboxSnapshotsWithResponse call
+func ParseListDevboxSnapshotsResponse(rsp *http.Response) (*ListDevboxSnapshotsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListDevboxSnapshotsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ConsoleOpenAPIAIDevboxSnapshotList
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
