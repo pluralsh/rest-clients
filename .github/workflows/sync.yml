@@ -1,4 +1,4 @@
-# Sync OpenAPI spec from Plural Console repository and regenerate all available clients.
+# Sync OpenAPI spec from pluralsh/plural and regenerate all available clients.
 # Runs nightly and can be triggered manually.
 name: Sync and regenerate clients
 
@@ -22,7 +22,7 @@ jobs:
 
       - name: Fetch latest OpenAPI spec
         run: |
-          curl -sSL "https://raw.githubusercontent.com/pluralsh/console/refs/heads/master/schema/openapi.json" -o openapi.new.json
+          curl -fsSL "https://raw.githubusercontent.com/pluralsh/plural/refs/heads/master/schema/openapi.json" -o openapi.new.json
 
       - name: Check for changes
         id: diff
@@ -79,7 +79,7 @@ jobs:
         with:
           title: "chore: OpenAPI spec sync and client regeneration"
           body: |
-            Automated pull request to sync OpenAPI spec from Plural Console repository
+            Automated pull request to sync OpenAPI spec from pluralsh/plural
             and regenerate all available clients.
           commit-message: sync openapi.json and regenerate clients
           branch: sync
